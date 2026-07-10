@@ -1,0 +1,27 @@
+{
+  "name": "واعد 4 - برنامج القرآن الكريم الصيفي",
+  "short_name": "واعد 4",
+  "description": "منصة تحفيز الطلاب لبرنامج القرآن الكريم الصيفي",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E0F7FA",
+  "theme_color": "#0097A7",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

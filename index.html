@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واعد 4 - برنامج واعد  الصيفي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0097A7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="واعد 4">
+<link rel="apple-touch-icon" href="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg">
+<link rel="icon" href="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ocean:{50:'#E0F7FA',100:'#B2EBF2',200:'#80DEEA',300:'#4DD0E1',400:'#26C6DA',500:'#00BCD4',600:'#00ACC1',700:'#0097A7',800:'#00838F',900:'#006064'},sand:{50:'#FFFDF5',100:'#FFF8E1',200:'#FFECB3',300:'#FFE082',400:'#FFD54F',500:'#F4E4C1',600:'#E8D5B7',700:'#D4C4A8',800:'#C0B099',900:'#A69C86'},watermelon:{300:'#FF8A8A',400:'#FF6B6B',500:'#E63946',600:'#C62828'},coral:{200:'#FFD6E0',300:'#FFB3C1',400:'#FF8FA3',500:'#FB6F92'},sunny:{200:'#FFF176',300:'#FFE066',400:'#FFD60A',500:'#FFC300',600:'#F0A500'}},fontFamily:{tajawal:['Tajawal','sans-serif']},borderRadius:{'2xl':'20px','3xl':'28px','4xl':'32px'}}}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif}
+body{background:linear-gradient(135deg,#E0F7FA 0%,#F0F9FF 30%,#FFFDF5 70%,#FFF8E1 100%);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(to bottom,#48CAE4,#0097A7);border-radius:10px}
+.glass{background:rgba(255,255,255,0.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.6);box-shadow:0 8px 32px rgba(0,119,182,0.08)}
+.glass-strong{background:rgba(255,255,255,0.75);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 40px rgba(0,119,182,0.1)}
+.glass-dark{background:rgba(0,119,182,0.08);backdrop-filter:blur(15px);border:1px solid rgba(0,188,212,0.15)}
+.sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.85) 0%,rgba(224,247,250,0.9) 100%);backdrop-filter:blur(30px);border-left:1px solid rgba(255,255,255,0.6);box-shadow:-8px 0 40px rgba(0,119,182,0.06)}
+.nav-item{transition:all 0.3s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.nav-item::before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:4px;height:0;background:linear-gradient(to bottom,#48CAE4,#0097C7);border-radius:4px;transition:height 0.3s cubic-bezier(0.4,0,0.2,1)}
+.nav-item.active{background:linear-gradient(90deg,rgba(72,202,228,0.12) 0%,transparent 100%);color:#00838F}
+.nav-item.active::before{height:60%}
+.nav-item:hover:not(.active){background:rgba(72,202,228,0.06);transform:translateX(-4px)}
+@keyframes wave1{0%,100%{transform:translateX(0)}50%{transform:translateX(-30px)}}
+@keyframes wave2{0%,100%{transform:translateX(0)}50%{transform:translateX(25px)}}
+@keyframes wave3{0%,100%{transform:translateX(0)}50%{transform:translateX(-20px)}}
+.wave-1{animation:wave1 4s ease-in-out infinite}
+.wave-2{animation:wave2 5s ease-in-out infinite}
+.wave-3{animation:wave3 6s ease-in-out infinite}
+@keyframes cloudFloat{0%,100%{transform:translateX(0)}50%{transform:translateX(15px)}}
+.cloud-1{animation:cloudFloat 8s ease-in-out infinite}
+.cloud-2{animation:cloudFloat 11s ease-in-out infinite reverse}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(72,202,228,0.4)}50%{box-shadow:0 0 0 12px rgba(72,202,228,0)}}
+.pulse-glow{animation:pulse-glow 2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float{animation:float 3s ease-in-out infinite}
+.ripple{position:relative;overflow:hidden}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(72,202,228,0.3);transform:scale(0);animation:rippleAnim 0.6s ease-out forwards;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+.student-row{transition:all 0.3s cubic-bezier(0.4,0,0.2,1);cursor:pointer}
+.student-row:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,119,182,0.1)}
+.student-row.selected{background:linear-gradient(90deg,rgba(72,202,228,0.15) 0%,rgba(0,188,212,0.05) 100%);border-color:#48CAE4;box-shadow:0 4px 20px rgba(72,202,228,0.15)}
+.custom-check{width:22px;height:22px;border-radius:8px;border:2px solid #B2EBF2;background:white;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.custom-check.checked{background:linear-gradient(135deg,#48CAE4,#0097C7);border-color:#0097C7;transform:scale(1.1)}
+.custom-check.checked svg{opacity:1;transform:scale(1)}
+.custom-check svg{opacity:0;transform:scale(0.5);transition:all 0.2s ease}
+.page{display:none;animation:fadeIn 0.4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.toast{animation:toastIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards}
+.toast.removing{animation:toastOut 0.3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(-30px) scale(0.9)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-30px) scale(0.9)}}
+.floating-pts{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-weight:800;font-size:18px;color:#0097C7;pointer-events:none;animation:floatPts 1.2s ease-out forwards;z-index:20}
+@keyframes floatPts{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-50px)}}
+.confetti-piece{position:fixed;width:10px;height:10px;z-index:200;pointer-events:none;animation:confettiFall 2.5s ease-in forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+.podium-card{transition:all 0.5s cubic-bezier(0.4,0,0.2,1)}
+.podium-card:hover{transform:translateY(-8px)}
+@keyframes crownBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.crown-anim{animation:crownBounce 2s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+.sparkle{animation:sparkle 1.5s ease-in-out infinite}
+.modal-backdrop{background:rgba(0,96,100,0.3);backdrop-filter:blur(8px)}
+.modal-content{animation:modalIn 0.3s cubic-bezier(0.4,0,0.2,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.tab-btn{transition:all 0.3s ease;position:relative}
+.tab-btn.active{color:#00838F;font-weight:700}
+.tab-btn.active::after{content:'';position:absolute;bottom:-2px;right:0;left:0;height:3px;background:linear-gradient(90deg,#48CAE4,#0097C7);border-radius:3px}
+.timeline-line{position:absolute;right:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#48CAE4,#B2EBF2)}
+.timeline-dot{width:12px;height:12px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 2px #48CAE4;position:absolute;right:15px;z-index:2}
+.empty-illustration{animation:emptyFloat 4s ease-in-out infinite}
+@keyframes emptyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.skeleton{background:linear-gradient(90deg,rgba(178,235,242,0.3) 25%,rgba(178,235,242,0.6) 50%,rgba(178,235,242,0.3) 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;border-radius:12px}
+.product-card{transition:all 0.4s cubic-bezier(0.4,0,0.2,1)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,119,182,0.12)}
+.product-card:active{transform:scale(0.97)}
+.group-card{transition:all 0.35s cubic-bezier(0.4,0,0.2,1);cursor:pointer}
+.group-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,119,182,0.14)}
+.role-card{transition:all 0.3s cubic-bezier(0.4,0,0.2,1);cursor:pointer}
+.role-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 40px rgba(0,119,182,0.15)}
+.role-card.selected{border-color:#0097C7;background:linear-gradient(135deg,rgba(72,202,228,0.12),rgba(255,255,255,0.6))}
+@media(max-width:1024px){
+  .sidebar{transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1)}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-right:0!important}
+}
+@media(hover:none){
+  .student-row:hover{transform:none;box-shadow:none}
+  .product-card:hover{transform:none;box-shadow:none}
+}
+.lb-frame{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:24px}
+.lb-frame-bg{position:absolute;inset:0;background:linear-gradient(170deg,#023E8A 0%,#0077B6 15%,#0096C7 30%,#48CAE4 50%,#90E0EF 65%,#CAF0F8 75%,#F4E4C1 88%,#FFE082 100%)}
+.lb-podium-card{transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.lb-podium-card:hover{transform:translateY(-4px) scale(1.03)}
+.lb-row{transition:all 0.3s cubic-bezier(0.4,0,0.2,1);animation:lbCardIn 0.5s ease backwards}
+.lb-row:hover{background:rgba(255,255,255,0.2);transform:scale(1.01)}
+.lb-row.me{background:rgba(255,214,10,0.28)!important;border-color:rgba(255,214,10,0.6)!important}
+@keyframes lbCardIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:translateX(0)}}
+@keyframes lbWave{0%,100%{transform:translateX(0)}50%{transform:translateX(-20px)}}
+.lb-wave{animation:lbWave 4s ease-in-out infinite}
+@keyframes lbPulse{0%,100%{box-shadow:0 0 15px rgba(255,214,10,0.3)}50%{box-shadow:0 0 30px rgba(255,214,10,0.6)}}
+.lb-gold-glow{animation:lbPulse 2s ease-in-out infinite}
+@keyframes lbShine{0%{background-position:-200% center}100%{background-position:200% center}}
+.lb-shine{background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,0.4) 50%,transparent 70%);background-size:200% 100%;animation:lbShine 3s ease-in-out infinite}
+.auth-bg{background:linear-gradient(135deg,#023E8A 0%,#0077B6 25%,#48CAE4 55%,#90E0EF 75%,#F4E4C1 100%);min-height:100vh}
+.drop-zone{border:2px dashed #80DEEA;transition:all 0.25s ease}
+.drop-zone.drag{border-color:#0097C7;background:rgba(72,202,228,0.08)}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:45;padding-bottom:env(safe-area-inset-bottom)}
+.bnav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;padding:8px 2px 6px;color:#94A3B8;transition:all 0.25s ease;position:relative}
+.bnav-item.active{color:#0097A7}
+.bnav-item.active::before{content:'';position:absolute;top:0;right:50%;transform:translateX(50%);width:22px;height:3px;background:linear-gradient(90deg,#48CAE4,#0097C7);border-radius:0 0 6px 6px}
+.bnav-item span{font-size:10px;font-weight:700}
+@media(max-width:1024px){
+  #mainContent{padding-bottom:78px}
+  #grantBtnWrap{bottom:78px!important}
+}
+.mode-toggle-btn{transition:all 0.25s ease}
+.mode-toggle-btn.active-grant{background:linear-gradient(90deg,#34D399,#059669);color:#fff}
+.mode-toggle-btn.active-deduct{background:linear-gradient(90deg,#FF8A8A,#E63946);color:#fff}
+</style>
+</head>
+<body class="font-tajawal text-gray-800 antialiased">
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="authScreen" class="auth-bg flex items-center justify-center p-4 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-20 pointer-events-none">
+    <svg viewBox="0 0 800 600" class="w-full h-full"><circle cx="700" cy="80" r="100" fill="#FFD60A" opacity="0.5"/><ellipse cx="150" cy="100" rx="60" ry="20" fill="white" opacity="0.6"/><ellipse cx="220" cy="120" rx="45" ry="16" fill="white" opacity="0.5"/></svg>
+  </div>
+  <div class="relative z-10 w-full max-w-md">
+    <div class="text-center mb-6">
+      <img src="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg" alt="واعد 4" class="w-20 h-20 rounded-3xl object-cover shadow-2xl mx-auto mb-3 border-4 border-white/40">
+      <h1 class="text-3xl font-extrabold text-white drop-shadow-md">واعد 4</h1>
+      <p class="text-white/85 text-sm font-medium mt-1">برنامج واعد  الصيفي</p>
+    </div>
+
+    <div id="authLoading" class="glass-strong rounded-3xl p-8 text-center">
+      <div class="skeleton w-12 h-12 rounded-full mx-auto mb-3"></div>
+      <p class="text-sm text-gray-500 font-medium">جاري تحميل البيانات...</p>
+    </div>
+    <div id="authError" class="glass-strong rounded-3xl p-6 text-center hidden">
+      <i data-lucide="wifi-off" class="w-8 h-8 text-watermelon-400 mx-auto mb-2"></i>
+      <p class="text-sm text-gray-600 font-medium mb-3">تعذر الاتصال بقاعدة البيانات</p>
+      <button class="px-5 py-2.5 rounded-xl bg-ocean-500 text-white text-xs font-bold" onclick="init()">إعادة المحاولة</button>
+    </div>
+    <div id="roleSelectView" class="glass-strong rounded-3xl p-6 hidden">
+      <h2 class="text-center font-bold text-gray-700 mb-5">تسجيل الدخول كـ</h2>
+      <div class="grid grid-cols-3 gap-3">
+        <button class="role-card glass rounded-2xl p-4 flex flex-col items-center gap-2" onclick="showLoginForm('admin')">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-400 to-violet-600 flex items-center justify-center text-white"><i data-lucide="shield" class="w-5 h-5"></i></div>
+          <span class="text-xs font-bold text-gray-700">مشرف</span>
+        </button>
+        <button class="role-card glass rounded-2xl p-4 flex flex-col items-center gap-2" onclick="showLoginForm('teacher')">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-white"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+          <span class="text-xs font-bold text-gray-700">معلم</span>
+        </button>
+        <button class="role-card glass rounded-2xl p-4 flex flex-col items-center gap-2" onclick="showLoginForm('student')">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sunny-400 to-sunny-600 flex items-center justify-center text-white"><i data-lucide="smile" class="w-5 h-5"></i></div>
+          <span class="text-xs font-bold text-gray-700">طالب</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="loginFormView" class="glass-strong rounded-3xl p-6 hidden">
+      <button class="flex items-center gap-1.5 text-xs font-bold text-ocean-700 mb-4" onclick="backToRoleSelect()"><i data-lucide="arrow-right" class="w-4 h-4"></i>رجوع</button>
+      <div id="loginFormBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appShell" class="hidden">
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+<aside id="sidebar" class="sidebar fixed top-0 right-0 h-full w-64 z-50 flex flex-col lg:translate-x-0">
+  <div class="p-6 pb-4 flex items-center gap-3">
+    <img src="logo.jpeg" alt="واعد 4" class="w-12 h-12 rounded-2xl object-cover shadow-lg">
+    <div>
+      <h1 class="text-lg font-extrabold bg-gradient-to-l from-ocean-700 to-ocean-500 bg-clip-text text-transparent">واعد 4</h1>
+      <p class="text-[11px] text-ocean-600 font-medium -mt-0.5">برنامج واعد الصيفي</p>
+    </div>
+  </div>
+  <div class="mx-4 mb-4 p-3 rounded-2xl glass-dark">
+    <div class="flex items-center gap-3">
+      <div id="sbAvatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-white font-bold text-sm shadow">؟</div>
+      <div class="min-w-0">
+        <p id="sbName" class="text-sm font-bold text-gray-800 truncate">-</p>
+        <p id="sbSub" class="text-[11px] text-ocean-600 truncate">-</p>
+      </div>
+    </div>
+  </div>
+  <nav class="flex-1 px-3 space-y-1 overflow-y-auto" id="sidebarNav"></nav>
+  <div class="p-4 border-t border-ocean-100">
+    <button class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-watermelon-400 hover:bg-watermelon-400/10 transition-colors ripple" onclick="logout()">
+      <i data-lucide="log-out" class="w-5 h-5"></i><span>تسجيل الخروج</span>
+    </button>
+  </div>
+</aside>
+
+<main id="mainContent" class="main-content lg:mr-64 min-h-screen transition-all duration-300">
+
+  <div id="mobileHeader" class="lg:hidden sticky top-0 z-30 glass-strong px-4 py-3 flex items-center justify-between">
+    <button class="w-10 h-10 rounded-xl bg-ocean-50 flex items-center justify-center text-ocean-700" onclick="toggleSidebar()" aria-label="القائمة"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    <div class="flex items-center gap-2"><img src="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg" alt="" class="w-8 h-8 rounded-lg"><span class="font-extrabold text-ocean-700">واعد 4</span></div>
+    <div id="mbAvatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-white font-bold text-xs">؟</div>
+  </div>
+
+  <!-- ============ ADMIN PAGES ============ -->
+  <section id="page-admin-groups" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <div class="flex items-center justify-between mb-6">
+        <div><h2 class="text-2xl font-extrabold text-gray-800">المجموعات</h2><p class="text-sm text-gray-400 mt-1">كل مجموعة مستقلة بمعلميها وطلابها</p></div>
+        <button class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 text-white flex items-center justify-center shadow-lg ripple" onclick="showAddGroupModal()"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4" id="groupsGrid"></div>
+    </div>
+  </section>
+
+  <section id="page-admin-group-detail" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <button class="flex items-center gap-1.5 text-xs font-bold text-ocean-700 mb-3" onclick="navigateTo('admin-groups')"><i data-lucide="arrow-right" class="w-4 h-4"></i>كل المجموعات</button>
+      <div class="flex items-center justify-between mb-6">
+        <div><h2 id="groupDetailTitle" class="text-2xl font-extrabold text-gray-800">-</h2><p class="text-sm text-gray-400 mt-1" id="groupDetailSub">-</p></div>
+        <div class="flex items-center gap-2">
+          <button class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center" onclick="confirmResetGroupPoints()"><i data-lucide="rotate-ccw" class="w-4.5 h-4.5" style="width:18px;height:18px"></i></button>
+          <button class="w-10 h-10 rounded-xl bg-watermelon-50 text-watermelon-500 flex items-center justify-center" onclick="confirmDeleteGroup()"><i data-lucide="trash-2" class="w-4.5 h-4.5" style="width:18px;height:18px"></i></button>
+        </div>
+      </div>
+      <div class="flex gap-1 mb-5 p-1 glass rounded-2xl" id="groupDetailTabs">
+        <button class="tab-btn active flex-1 py-2.5 text-xs font-bold rounded-xl" data-gtab="teachers" onclick="filterGroupDetail('teachers')">المعلمون</button>
+        <button class="tab-btn flex-1 py-2.5 text-xs font-medium rounded-xl text-gray-400" data-gtab="students" onclick="filterGroupDetail('students')">الطلاب</button>
+      </div>
+
+      <div id="groupTeachersPane">
+        <button class="w-full mb-4 py-3 rounded-2xl border-2 border-dashed border-ocean-200 text-ocean-600 text-sm font-bold flex items-center justify-center gap-2 hover:bg-ocean-50 transition-colors" onclick="showAddTeacherModal()"><i data-lucide="user-plus" class="w-4 h-4"></i>إضافة معلم</button>
+        <div class="space-y-3" id="groupTeachersList"></div>
+      </div>
+
+      <div id="groupStudentsPane" class="hidden">
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button class="py-3 rounded-2xl border-2 border-dashed border-ocean-200 text-ocean-600 text-sm font-bold flex items-center justify-center gap-2 hover:bg-ocean-50 transition-colors" onclick="showAddStudentModal()"><i data-lucide="user-plus" class="w-4 h-4"></i>طالب واحد</button>
+          <button class="py-3 rounded-2xl border-2 border-dashed border-emerald-200 text-emerald-600 text-sm font-bold flex items-center justify-center gap-2 hover:bg-emerald-50 transition-colors" onclick="showBulkImportModal()"><i data-lucide="upload" class="w-4 h-4"></i>استيراد إكسل</button>
+        </div>
+        <div class="space-y-2" id="groupStudentsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-admin-settings" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-6">إعدادات المشرف</h2>
+      <div class="glass-strong rounded-2xl p-5 max-w-md">
+        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="key-round" class="w-5 h-5 text-violet-500"></i>تغيير كلمة مرور المشرف</h3>
+        <div class="space-y-3">
+          <input type="password" id="curAdminPass" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="كلمة المرور الحالية">
+          <input type="password" id="newAdminPass" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="كلمة المرور الجديدة">
+          <button class="w-full py-3 rounded-xl bg-gradient-to-l from-violet-400 to-violet-600 text-white font-bold text-sm" onclick="changeAdminPassword()">تحديث كلمة المرور</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-manage-students" class="page">
+    <div class="px-4 pt-6 pb-32">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-1">إدارة نقاط الطلاب</h2>
+      <p class="text-sm text-gray-400 mb-5">جميع طلاب المجموعة، بمن فيهم طلاب المعلمين الآخرين</p>
+
+      <div class="flex gap-2 mb-4 p-1 glass rounded-2xl">
+        <button id="mgmtGrantTab" class="mode-toggle-btn active-grant flex-1 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5" onclick="setMgmtMode('grant')"><i data-lucide="plus-circle" class="w-4 h-4"></i>منح نقاط</button>
+        <button id="mgmtDeductTab" class="mode-toggle-btn flex-1 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 text-gray-500" onclick="setMgmtMode('deduct')"><i data-lucide="minus-circle" class="w-4 h-4"></i>خصم نقاط</button>
+      </div>
+
+      <div id="mgmtGrantPanel" class="mb-4">
+        <div class="relative" id="mgmtCategoryDropdown">
+          <button class="w-full glass-strong rounded-2xl px-4 py-3.5 text-right flex items-center justify-between text-sm font-medium transition-all hover:shadow-md" onclick="toggleMgmtDropdown()" id="mgmtCategoryBtn">
+            <span id="mgmtCategoryLabel" class="text-gray-400">اختر بند المنح</span><i data-lucide="chevron-down" class="w-5 h-5 text-gray-400" id="mgmtCategoryChevron"></i>
+          </button>
+          <div id="mgmtCategoryList" class="absolute top-full mt-2 right-0 left-0 glass-strong rounded-2xl py-2 z-30 hidden shadow-xl overflow-hidden"></div>
+        </div>
+      </div>
+      <div id="mgmtDeductPanel" class="mb-4 hidden space-y-2">
+        <input type="text" id="mgmtDeductReason" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="سبب الخصم (مثال: مخالفة سلوكية)">
+        <input type="number" id="mgmtDeductAmount" min="1" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="عدد النقاط المراد خصمها" oninput="updateMgmtApplyButton()">
+      </div>
+
+      <div class="mb-3 flex items-center justify-between" id="mgmtSelectionInfo" style="display:none">
+        <span class="text-sm font-medium text-ocean-700">تم تحديد <span id="mgmtSelectedCount" class="font-extrabold">0</span> طالب</span>
+        <button class="text-xs text-watermelon-400 font-medium hover:underline" onclick="clearMgmtSelection()">إلغاء التحديد</button>
+      </div>
+      <div class="space-y-2" id="mgmtStudentList"></div>
+    </div>
+    <div class="fixed bottom-0 left-0 right-0 lg:right-64 p-4 z-30 bg-gradient-to-t from-[#E0F7FA] via-[#E0F7FA]/95 to-transparent pt-8" style="bottom:0" id="mgmtBtnWrap">
+      <button id="mgmtApplyBtn" class="w-full py-4 rounded-2xl text-white font-bold text-base transition-all duration-300 opacity-50 cursor-not-allowed bg-gradient-to-l from-ocean-400 to-ocean-600 shadow-lg" disabled onclick="applyMgmtAction()">تطبيق</button>
+    </div>
+  </section>
+
+  <!-- ============ TEACHER PAGES ============ -->
+  <section id="page-home" class="page">
+    <div class="relative overflow-hidden" style="min-height:220px">
+      <svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full absolute inset-0" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#87CEEB"/><stop offset="100%" stop-color="#E0F7FA"/></linearGradient><linearGradient id="oceanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#0077B6"/></linearGradient></defs>
+        <rect width="800" height="240" fill="url(#skyG)"/>
+        <g class="cloud-1" opacity="0.85"><ellipse cx="140" cy="40" rx="42" ry="14" fill="white"/><ellipse cx="175" cy="32" rx="32" ry="12" fill="white"/></g>
+        <rect y="115" width="800" height="70" fill="url(#oceanG)"/>
+        <path class="wave-1" d="M0,125 Q50,110 100,125 Q150,140 200,125 Q250,110 300,125 Q350,140 400,125 Q450,110 500,125 Q550,140 600,125 Q650,110 700,125 Q750,140 800,125 L800,155 L0,155Z" fill="#48CAE4" opacity="0.6"/>
+        <path d="M0,155 Q200,148 400,152 Q600,155 800,150 L800,240 L0,240Z" fill="#F4E4C1"/>
+      </svg>
+      <div class="relative z-10 px-5 pt-6 pb-8 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-white/80 backdrop-blur-md shadow-lg flex items-center justify-center mb-2 border border-white/60"><img src="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg" alt="" class="w-11 h-11 rounded-xl object-cover"></div>
+        <h2 id="teacherHomeName" class="text-white font-extrabold text-xl drop-shadow-md">-</h2>
+        <p id="teacherHomeGroup" class="text-white/85 text-sm font-medium mt-0.5">-</p>
+      </div>
+    </div>
+    <div class="px-4 -mt-6 relative z-20 grid grid-cols-2 gap-3 mb-5">
+      <div class="glass-strong rounded-2xl p-4 text-center"><div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md"><i data-lucide="trending-up" class="w-5 h-5 text-white"></i></div><p class="text-2xl font-extrabold text-emerald-600" id="totalGranted">0</p><p class="text-xs text-gray-500 mt-0.5">إجمالي الممنوح</p></div>
+      <div class="glass-strong rounded-2xl p-4 text-center"><div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-gradient-to-br from-watermelon-400 to-watermelon-600 flex items-center justify-center shadow-md"><i data-lucide="trending-down" class="w-5 h-5 text-white"></i></div><p class="text-2xl font-extrabold text-watermelon-500" id="totalDeducted">0</p><p class="text-xs text-gray-500 mt-0.5">إجمالي المخصوم</p></div>
+    </div>
+    <div class="px-4 mb-4">
+      <div class="relative" id="categoryDropdown">
+        <button class="w-full glass-strong rounded-2xl px-4 py-3.5 text-right flex items-center justify-between text-sm font-medium transition-all hover:shadow-md" onclick="toggleDropdown()" id="categoryBtn">
+          <span id="categoryLabel" class="text-gray-400">اختر بند المنح</span><i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform" id="categoryChevron"></i>
+        </button>
+        <div id="categoryList" class="absolute top-full mt-2 right-0 left-0 glass-strong rounded-2xl py-2 z-30 hidden shadow-xl overflow-hidden"></div>
+      </div>
+    </div>
+    <div class="px-4 mb-3 flex items-center justify-between" id="selectionInfo" style="display:none">
+      <span class="text-sm font-medium text-ocean-700">تم تحديد <span id="selectedCount" class="font-extrabold">0</span> طالب</span>
+      <button class="text-xs text-watermelon-400 font-medium hover:underline" onclick="clearSelection()">إلغاء التحديد</button>
+    </div>
+    <div class="px-4 space-y-2 pb-28" id="studentList"></div>
+    <div id="grantBtnWrap" class="fixed bottom-0 left-0 right-0 lg:right-64 p-4 z-30 bg-gradient-to-t from-[#E0F7FA] via-[#E0F7FA]/95 to-transparent pt-8">
+      <button id="grantBtn" class="w-full py-4 rounded-2xl text-white font-bold text-base transition-all duration-300 opacity-50 cursor-not-allowed bg-gradient-to-l from-ocean-400 to-ocean-600 shadow-lg" disabled onclick="grantPoints()">منح النقاط</button>
+    </div>
+  </section>
+
+  <section id="page-categories" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <div class="flex items-center justify-between mb-6"><div><h2 class="text-2xl font-extrabold text-gray-800">بنود المنح</h2><p class="text-sm text-gray-400 mt-1">إدارة فئات النقاط والمكافآت</p></div><button class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 text-white flex items-center justify-center shadow-lg ripple" onclick="showAddCategoryModal()"><i data-lucide="plus" class="w-5 h-5"></i></button></div>
+      <div class="space-y-3" id="categoriesList"></div>
+    </div>
+  </section>
+
+  <section id="page-store" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <div class="mb-6"><h2 class="text-2xl font-extrabold text-gray-800">المتجر</h2><p class="text-sm text-gray-400 mt-1" id="storeSubtitle">تبادل نقاطك بمكافآت رائعة</p></div>
+      <div class="grid grid-cols-2 gap-3" id="storeGrid"></div>
+    </div>
+  </section>
+
+  <section id="page-requests" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-1">طلبات المكافآت</h2><p class="text-sm text-gray-400 mb-5">متابعة وإدارة طلبات الطلاب</p>
+      <div class="flex gap-1 mb-5 p-1 glass rounded-2xl" id="requestTabs">
+        <button class="tab-btn active flex-1 py-2.5 text-xs font-bold rounded-xl" data-filter="pending" onclick="filterRequests('pending')">معلّق</button>
+        <button class="tab-btn flex-1 py-2.5 text-xs font-medium rounded-xl text-gray-400" data-filter="approved" onclick="filterRequests('approved')">مقبول</button>
+        <button class="tab-btn flex-1 py-2.5 text-xs font-medium rounded-xl text-gray-400" data-filter="delivered" onclick="filterRequests('delivered')">مُسلّم</button>
+        <button class="tab-btn flex-1 py-2.5 text-xs font-medium rounded-xl text-gray-400" data-filter="rejected" onclick="filterRequests('rejected')">مرفوض</button>
+      </div>
+      <div class="space-y-3" id="requestsList"></div>
+    </div>
+  </section>
+
+  <section id="page-transactions" class="page">
+    <div class="px-4 pt-6 pb-8"><h2 class="text-2xl font-extrabold text-gray-800 mb-1">آخر الحركات</h2><p class="text-sm text-gray-400 mb-6">سجل كامل لجميع العمليات</p><div class="relative pr-10" id="transactionsTimeline"></div></div>
+  </section>
+
+  <section id="page-add-student" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-1">إضافة طالب جديد</h2><p class="text-sm text-gray-400 mb-6">أدخل بيانات الطالب لإضافته للمجموعة</p>
+      <form id="addStudentForm" class="space-y-4" onsubmit="handleAddStudent(event)">
+        <div><label class="block text-sm font-bold text-gray-700 mb-1.5">اسم الطالب <span class="text-watermelon-400">*</span></label><input type="text" name="name" required class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 focus:border-ocean-400 focus:ring-2 focus:ring-ocean-200 outline-none transition-all text-sm" placeholder="أدخل اسم الطالب الكامل"></div>
+        <div><label class="block text-sm font-bold text-gray-700 mb-1.5">رقم الهوية <span class="text-watermelon-400">*</span></label><input type="text" name="nationalId" required class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 focus:border-ocean-400 focus:ring-2 focus:ring-ocean-200 outline-none transition-all text-sm" placeholder="يستخدمه الطالب لتسجيل الدخول"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-sm font-bold text-gray-700 mb-1.5">جوال ولي الأمر <span class="text-watermelon-400">*</span></label><input type="tel" name="parentPhone" required class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 focus:border-ocean-400 focus:ring-2 focus:ring-ocean-200 outline-none transition-all text-sm" placeholder="05XXXXXXXX"></div>
+          <div><label class="block text-sm font-bold text-gray-700 mb-1.5">جوال الطالب</label><input type="tel" name="studentPhone" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 focus:border-ocean-400 focus:ring-2 focus:ring-ocean-200 outline-none transition-all text-sm" placeholder="إن وجد"></div>
+        </div>
+        <p class="text-xs text-gray-400 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>سيُسجَّل هذا الطالب تحت اسمك كمعلم مسؤول عنه</p>
+        <button type="submit" class="w-full py-4 rounded-2xl text-white font-bold text-base bg-gradient-to-l from-ocean-400 to-ocean-600 shadow-lg hover:shadow-xl transition-all ripple mt-2">إضافة الطالب</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="page-leaderboard" class="page">
+    <div class="p-4 lg:p-6 min-h-screen flex flex-col items-center justify-center">
+      <div class="w-full max-w-6xl lb-frame shadow-2xl">
+        <div class="lb-frame-bg"></div>
+        <svg class="absolute bottom-0 left-0 right-0 w-full lb-wave" viewBox="0 0 1200 80" preserveAspectRatio="none" style="height:18%"><path d="M0,40 Q60,20 120,40 Q180,60 240,40 Q300,20 360,40 Q420,60 480,40 Q540,20 600,40 Q660,60 720,40 Q780,20 840,40 Q900,60 960,40 Q1020,20 1080,40 Q1140,60 1200,40 L1200,80 L0,80Z" fill="rgba(244,228,193,0.5)"/></svg>
+        <div class="relative z-10 w-full h-full flex flex-col">
+          <div class="flex-shrink-0 text-center pt-2 lg:pt-3 pb-0.5 lg:pb-1">
+            <div class="flex items-center justify-center gap-2 mb-0"><img src="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg" alt="" class="w-7 h-7 lg:w-9 lg:h-9 rounded-lg shadow-md"><h2 class="text-white font-extrabold text-lg lg:text-2xl drop-shadow-lg">لوحة المتصدرين</h2></div>
+            <p class="text-white/70 text-[10px] lg:text-xs font-medium" id="lbGroupName">-</p>
+          </div>
+          <div class="flex-shrink-0 flex items-end justify-center gap-1.5 lg:gap-3 px-4 lg:px-8 mb-1 lg:mb-1.5" id="podium"></div>
+          <div class="flex-1 min-h-0 px-2.5 lg:px-5 pb-3 lg:pb-4"><div id="leaderboardGrid" class="grid gap-0.5 lg:gap-1 h-full overflow-hidden" style="grid-template-columns: 1fr 1fr 1fr 1fr 1fr;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-settings" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-6">الإعدادات</h2>
+      <div class="space-y-4" id="settingsBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDENT PAGES ============ -->
+  <section id="page-student-home" class="page">
+    <div class="relative overflow-hidden" style="min-height:220px">
+      <svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" class="w-full h-full absolute inset-0" preserveAspectRatio="xMidYMax slice">
+        <rect width="800" height="240" fill="#87CEEB"/><rect y="115" width="800" height="70" fill="#0096C7"/>
+        <path class="wave-1" d="M0,125 Q50,110 100,125 Q150,140 200,125 Q250,110 300,125 Q350,140 400,125 Q450,110 500,125 Q550,140 600,125 Q650,110 700,125 Q750,140 800,125 L800,155 L0,155Z" fill="#48CAE4" opacity="0.6"/>
+        <path d="M0,155 Q200,148 400,152 Q600,155 800,150 L800,240 L0,240Z" fill="#F4E4C1"/>
+      </svg>
+      <div class="relative z-10 px-5 pt-6 pb-8 flex flex-col items-center text-center">
+        <div id="studentAvatarBig" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sunny-400 to-sunny-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg mb-2 border-2 border-white/60">؟</div>
+        <h2 id="studentHomeName" class="text-white font-extrabold text-xl drop-shadow-md">-</h2>
+        <p id="studentHomeGroup" class="text-white/85 text-sm font-medium mt-0.5">-</p>
+      </div>
+    </div>
+    <div class="px-4 -mt-6 relative z-20 mb-5">
+      <div class="glass-strong rounded-3xl p-5 text-center">
+        <p class="text-xs text-gray-500 font-medium">رصيدك الحالي</p>
+        <p class="text-4xl font-extrabold text-ocean-700 mt-1" id="studentPointsBig">0</p>
+        <p class="text-xs text-gray-400 mt-0.5">نقطة</p>
+      </div>
+    </div>
+    <div class="px-4 grid grid-cols-2 gap-3 mb-6">
+      <button class="glass-strong rounded-2xl p-4 flex flex-col items-center gap-2 ripple" onclick="navigateTo('student-store')"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-white"><i data-lucide="store" class="w-5 h-5"></i></div><span class="text-xs font-bold text-gray-700">المتجر</span></button>
+      <button class="glass-strong rounded-2xl p-4 flex flex-col items-center gap-2 ripple" onclick="navigateTo('student-leaderboard')"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sunny-400 to-sunny-600 flex items-center justify-center text-white"><i data-lucide="trophy" class="w-5 h-5"></i></div><span class="text-xs font-bold text-gray-700">المتصدرون</span></button>
+    </div>
+    <div class="px-4 pb-10">
+      <h3 class="font-bold text-gray-700 mb-3 text-sm">آخر النقاط</h3>
+      <div class="space-y-2" id="studentRecentTx"></div>
+    </div>
+  </section>
+
+  <section id="page-student-store" class="page">
+    <div class="px-4 pt-6 pb-28">
+      <div class="flex items-center justify-between mb-5">
+        <div><h2 class="text-2xl font-extrabold text-gray-800">المتجر</h2><p class="text-sm text-gray-400 mt-1">استبدل نقاطك بمكافآت</p></div>
+        <div class="glass-strong rounded-xl px-3 py-2 flex items-center gap-1.5"><i data-lucide="coins" class="w-4 h-4 text-sunny-500"></i><span class="text-sm font-extrabold text-ocean-700" id="studentStorePoints">0</span></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3" id="studentStoreGrid"></div>
+    </div>
+  </section>
+
+  <section id="page-student-orders" class="page">
+    <div class="px-4 pt-6 pb-8">
+      <h2 class="text-2xl font-extrabold text-gray-800 mb-1">طلباتي</h2><p class="text-sm text-gray-400 mb-6">حالة مكافآتك المطلوبة</p>
+      <div class="space-y-3" id="studentOrdersList"></div>
+    </div>
+  </section>
+
+  <section id="page-student-leaderboard" class="page">
+    <div class="p-4 lg:p-6 min-h-screen flex flex-col items-center justify-center">
+      <div class="w-full max-w-6xl lb-frame shadow-2xl">
+        <div class="lb-frame-bg"></div>
+        <svg class="absolute bottom-0 left-0 right-0 w-full lb-wave" viewBox="0 0 1200 80" preserveAspectRatio="none" style="height:18%"><path d="M0,40 Q60,20 120,40 Q180,60 240,40 Q300,20 360,40 Q420,60 480,40 Q540,20 600,40 Q660,60 720,40 Q780,20 840,40 Q900,60 960,40 Q1020,20 1080,40 Q1140,60 1200,40 L1200,80 L0,80Z" fill="rgba(244,228,193,0.5)"/></svg>
+        <div class="relative z-10 w-full h-full flex flex-col">
+          <div class="flex-shrink-0 text-center pt-2 lg:pt-3 pb-0.5 lg:pb-1">
+            <div class="flex items-center justify-center gap-2 mb-0"><img src="https://z-cdn-media.chatglm.cn/files/2d56370e-4d11-43d3-906b-12e41810c29a.jpeg" alt="" class="w-7 h-7 lg:w-9 lg:h-9 rounded-lg shadow-md"><h2 class="text-white font-extrabold text-lg lg:text-2xl drop-shadow-lg">لوحة المتصدرين</h2></div>
+            <p class="text-white/70 text-[10px] lg:text-xs font-medium" id="lbGroupName2">-</p>
+          </div>
+          <div class="flex-shrink-0 flex items-end justify-center gap-1.5 lg:gap-3 px-4 lg:px-8 mb-1 lg:mb-1.5" id="podium2"></div>
+          <div class="flex-1 min-h-0 px-2.5 lg:px-5 pb-3 lg:pb-4"><div id="leaderboardGrid2" class="grid gap-0.5 lg:gap-1 h-full overflow-hidden" style="grid-template-columns: 1fr 1fr;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<nav id="bottomNav" class="bottom-nav lg:hidden glass-strong flex items-stretch"></nav>
+</div>
+
+<div id="toastContainer" class="fixed top-20 left-4 z-[100] space-y-2 pointer-events-none" style="max-width:340px"></div>
+<div id="modalContainer" class="fixed inset-0 z-[90] hidden">
+  <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none overflow-y-auto py-10">
+    <div class="modal-content glass-strong rounded-3xl p-6 w-full max-w-sm pointer-events-auto shadow-2xl" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== STORAGE LAYER (Supabase - shared live database) ===================== */
+const SUPABASE_URL = 'https://jwqfwwieyegiysubtyjr.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3cWZ3d2lleWVnaXlzdWJ0eWpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM0NDUxNTUsImV4cCI6MjA5OTAyMTE1NX0.iXhY6B1IbX490QxkaqKjh9rd70X0rYGypUOfei-y-mE';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const DEFAULT_CATEGORIES = [
+  { name:'إنجاز الورد', icon:'book-open-check', points:50, color:'from-emerald-400 to-emerald-600' },
+  { name:'الحضور', icon:'calendar-check', points:20, color:'from-ocean-400 to-ocean-600' },
+  { name:'الانضباط', icon:'shield-check', points:30, color:'from-blue-400 to-blue-600' },
+  { name:'المشاركة', icon:'hand-metal', points:25, color:'from-violet-400 to-violet-600' },
+  { name:'حفظ جديد', icon:'star', points:100, color:'from-sunny-400 to-sunny-600' },
+  { name:'مراجعة ممتازة', icon:'award', points:75, color:'from-amber-400 to-amber-600' },
+];
+const DEFAULT_PRODUCTS = [
+  { name:'قلم فاخر', descc:'قلم أنيق للكتابة', points:150, qty:15, img:'https://picsum.photos/seed/pen77/300/200' },
+  { name:'دفتر ملون', descc:'دفتر بغلاف صيفي جميل', points:100, qty:20, img:'https://picsum.photos/seed/notebook44/300/200' },
+  { name:'حقيبة ظهر', descc:'حقيبة عملية ومريحة', points:500, qty:5, img:'https://picsum.photos/seed/bag33/300/200' },
+  { name:'زجاجة مائية', descc:'زجاجة حافظة للحرارة', points:200, qty:12, img:'https://picsum.photos/seed/bottle22/300/200' },
+  { name:'ساعة ذكية', descc:'ساعة لمراقبة الوقت', points:800, qty:3, img:'https://picsum.photos/seed/watch11/300/200' },
+  { name:'كتاب هدايا', descc:'كتاب قصص مميز', points:120, qty:18, img:'https://picsum.photos/seed/book99/300/200' },
+];
+
+let DB = { admin:{password:null}, groups:[], teachers:[], students:[], catalog:{categories:[],products:[]}, transactions:[], requests:[] };
+
+async function loadAll(){
+  const [g,t,s,c,p,tx,rq,ac] = await Promise.all([
+    sb.from('groups').select('*').order('created_at'),
+    sb.from('teachers').select('*'),
+    sb.from('students').select('*'),
+    sb.from('categories').select('*').order('id'),
+    sb.from('products').select('*').order('id'),
+    sb.from('transactions').select('*').order('date',{ascending:false}),
+    sb.from('requests').select('*').order('date',{ascending:false}),
+    sb.from('admin_config').select('*').eq('id',1).maybeSingle()
+  ]);
+  const firstError = [g,t,s,c,p,tx,rq,ac].find(r=>r.error);
+  if (firstError) throw firstError.error;
+  DB.groups = g.data.map(x=>({id:x.id,name:x.name,createdAt:new Date(x.created_at).getTime()}));
+  DB.teachers = t.data.map(x=>({id:x.id,groupId:x.group_id,name:x.name,username:x.username,password:x.password}));
+  DB.students = s.data.map(x=>({id:x.id,groupId:x.group_id,teacherId:x.teacher_id,name:x.name,nationalId:x.national_id,points:x.points,stage:x.stage,parentPhone:x.parent_phone,studentPhone:x.student_phone}));
+  DB.catalog.categories = c.data.map(x=>({id:x.id,name:x.name,icon:x.icon,points:x.points,color:x.color}));
+  DB.catalog.products = p.data.map(x=>({id:x.id,name:x.name,descc:x.descc,points:x.points,qty:x.qty,img:x.img}));
+  DB.transactions = tx.data.map(x=>({id:x.id,groupId:x.group_id,studentId:x.student_id,studentName:x.student_name,type:x.type,reason:x.reason,points:x.points,date:x.date,teacher:x.teacher}));
+  DB.requests = rq.data.map(x=>({id:x.id,groupId:x.group_id,studentId:x.student_id,productId:x.product_id,status:x.status,date:x.date}));
+  DB.admin.password = ac.data ? ac.data.password : 'admin123';
+}
+async function seedCatalogIfEmpty(){
+  let needsReload=false;
+  if (DB.catalog.categories.length===0){ const {error}=await sb.from('categories').insert(DEFAULT_CATEGORIES); if(!error) needsReload=true; }
+  if (DB.catalog.products.length===0){ const {error}=await sb.from('products').insert(DEFAULT_PRODUCTS); if(!error) needsReload=true; }
+  if (needsReload) await loadAll();
+}
+
+/* ===================== SESSION ===================== */
+let session = { role:null, groupId:null, teacherId:null, studentId:null, name:null };
+const SESSION_STORAGE_KEY = 'waaed4_session';
+
+function persistSession(){
+  try{ localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session)); }catch(e){}
+}
+function clearPersistedSession(){
+  try{ localStorage.removeItem(SESSION_STORAGE_KEY); }catch(e){}
+}
+function loadPersistedSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+    if(!raw) return null;
+    const saved = JSON.parse(raw);
+    if(!saved || !saved.role) return null;
+    if(saved.role === 'admin') return { role:'admin', groupId:null, teacherId:null, studentId:null, name:'المشرف العام' };
+    if(saved.role === 'teacher'){
+      const teacher = DB.teachers.find(t => t.id === saved.teacherId);
+      const group = teacher ? groupById(teacher.groupId) : null;
+      if(!teacher || !group) return null;
+      return { role:'teacher', groupId:teacher.groupId, teacherId:teacher.id, studentId:null, name:teacher.name };
+    }
+    if(saved.role === 'student'){
+      const student = DB.students.find(s => s.id === saved.studentId);
+      const group = student ? groupById(student.groupId) : null;
+      if(!student || !group) return null;
+      return { role:'student', groupId:student.groupId, teacherId:null, studentId:student.id, name:student.name };
+    }
+  }catch(e){}
+  return null;
+}
+
+function showLoginForm(role){
+  document.getElementById('roleSelectView').classList.add('hidden');
+  document.getElementById('loginFormView').classList.remove('hidden');
+  const body = document.getElementById('loginFormBody');
+  if (role === 'admin') {
+    body.innerHTML = `<h3 class="font-bold text-gray-700 mb-4 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-violet-500"></i>دخول المشرف</h3>
+      <div class="space-y-3">
+        <input type="password" id="adminPass" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="كلمة المرور">
+        <button class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-violet-400 to-violet-600 text-white font-bold text-sm ripple" onclick="loginAdmin()">دخول</button>
+      </div>`;
+  } else if (role === 'teacher') {
+    body.innerHTML = `<h3 class="font-bold text-gray-700 mb-4 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-ocean-500"></i>دخول المعلم</h3>
+      <div class="space-y-3">
+        <input type="text" id="teacherUser" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="اسم المستخدم">
+        <input type="password" id="teacherPass" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="كلمة المرور">
+        <button class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-ocean-400 to-ocean-600 text-white font-bold text-sm ripple" onclick="loginTeacher()">دخول</button>
+      </div>`;
+  } else {
+    body.innerHTML = `<h3 class="font-bold text-gray-700 mb-4 flex items-center gap-2"><i data-lucide="smile" class="w-4 h-4 text-sunny-600"></i>دخول الطالب</h3>
+      <div class="space-y-3">
+        <input type="text" id="studentNid" class="w-full px-4 py-3 rounded-2xl glass border-ocean-200 outline-none text-sm" placeholder="رقم الهوية" inputmode="numeric">
+        <button class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-sunny-400 to-sunny-600 text-white font-bold text-sm ripple" onclick="loginStudent()">دخول</button>
+        <p class="text-[11px] text-gray-400 text-center">اسأل معلمك إذا لم تجد رقم هويتك المسجل</p>
+      </div>`;
+  }
+  lucide.createIcons({ nodes: body.querySelectorAll('[data-lucide]') });
+}
+function backToRoleSelect(){
+  document.getElementById('roleSelectView').classList.remove('hidden');
+  document.getElementById('loginFormView').classList.add('hidden');
+}
+function loginAdmin(){
+  const pass = document.getElementById('adminPass').value;
+  if (pass !== DB.admin.password) { showToast('كلمة المرور غير صحيحة', 'error'); return; }
+  session = { role:'admin', groupId:null, teacherId:null, studentId:null, name:'المشرف العام' };
+  persistSession();
+  enterApp();
+}
+function loginTeacher(){
+  const user = document.getElementById('teacherUser').value.trim();
+  const pass = document.getElementById('teacherPass').value;
+  const t = DB.teachers.find(t => t.username === user && t.password === pass);
+  if (!t) { showToast('بيانات الدخول غير صحيحة', 'error'); return; }
+  session = { role:'teacher', groupId:t.groupId, teacherId:t.id, studentId:null, name:t.name };
+  persistSession();
+  enterApp();
+}
+function loginStudent(){
+  const nid = document.getElementById('studentNid').value.trim();
+  if (!nid) { showToast('أدخل رقم الهوية', 'warning'); return; }
+  const s = DB.students.find(s => s.nationalId === nid);
+  if (!s) { showToast('لم يتم العثور على طالب بهذا الرقم', 'error'); return; }
+  session = { role:'student', groupId:s.groupId, teacherId:null, studentId:s.id, name:s.name };
+  persistSession();
+  enterApp();
+}
+function logout(){
+  session = { role:null, groupId:null, teacherId:null, studentId:null, name:null };
+  clearPersistedSession();
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+  backToRoleSelect();
+  ['adminPass'].forEach(()=>{});
+}
+
+function enterApp(){
+  persistSession();
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  buildSidebar();
+  buildBottomNav();
+  const initials = getInitials(session.name);
+  document.getElementById('sbAvatar').textContent = initials;
+  document.getElementById('mbAvatar').textContent = initials;
+  document.getElementById('sbName').textContent = session.name;
+  document.getElementById('sbSub').textContent = session.role === 'admin' ? 'مشرف عام' : session.role === 'teacher' ? 'معلم' : 'طالب';
+  const firstPage = session.role === 'admin' ? 'admin-groups' : session.role === 'teacher' ? 'manage-students' : 'student-home';
+  navigateTo(firstPage);
+  lucide.createIcons();
+}
+function buildBottomNav(){
+  const bn = document.getElementById('bottomNav');
+  if (session.role === 'admin') {
+    bn.innerHTML = bnavBtn('admin-groups','building-2','المجموعات') + bnavBtn('admin-settings','settings','الإعدادات');
+  } else if (session.role === 'teacher') {
+    bn.innerHTML = bnavBtn('manage-students','users-round','الطلاب') + bnavBtn('store','store','المتجر') +
+      bnavBtn('requests','package-check','الطلبات','requestsBadgeMobile') + bnavMoreBtn();
+  } else {
+    bn.innerHTML = bnavBtn('student-home','home','الرئيسية') + bnavBtn('student-store','store','المتجر') +
+      bnavBtn('student-orders','package-check','طلباتي') + bnavBtn('student-leaderboard','trophy','المتصدرون');
+  }
+  lucide.createIcons({nodes:bn.querySelectorAll('[data-lucide]')});
+}
+function bnavBtn(page, icon, label, badgeId){
+  return `<button class="bnav-item" data-bpage="${page}" onclick="navigateTo('${page}')">
+    <span class="relative"><i data-lucide="${icon}" class="w-5 h-5"></i>${badgeId?`<span id="${badgeId}" class="absolute -top-1.5 -left-2 bg-watermelon-400 text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full items-center justify-center hidden" style="display:none">•</span>`:''}</span>
+    <span>${label}</span>
+  </button>`;
+}
+function bnavMoreBtn(){
+  return `<button class="bnav-item" onclick="toggleSidebar(true)"><i data-lucide="menu" class="w-5 h-5"></i><span>المزيد</span></button>`;
+}
+
+function buildSidebar(){
+  const nav = document.getElementById('sidebarNav');
+  if (session.role === 'admin') {
+    nav.innerHTML = navBtn('admin-groups','building-2','المجموعات') + navBtn('admin-settings','settings','الإعدادات');
+  } else if (session.role === 'teacher') {
+    nav.innerHTML = navBtn('manage-students','users-round','إدارة نقاط الطلاب') + navBtn('categories','list-checks','البنود') + navBtn('store','store','المتجر') +
+      navBtn('requests','package-check','الطلبات','requestsBadge') + navBtn('transactions','clock','آخر الحركات') +
+      '<div class="h-px bg-ocean-100 my-2 mx-2"></div>' + navBtn('add-student','user-plus','إضافة طالب') +
+      navBtn('leaderboard','trophy','شاشة عرض النتائج') + '<div class="h-px bg-ocean-100 my-2 mx-2"></div>' + navBtn('settings','settings','الإعدادات');
+  } else {
+    nav.innerHTML = navBtn('student-home','home','الرئيسية') + navBtn('student-store','store','المتجر') +
+      navBtn('student-orders','package-check','طلباتي') + navBtn('student-leaderboard','trophy','المتصدرون');
+  }
+  lucide.createIcons({ nodes: nav.querySelectorAll('[data-lucide]') });
+}
+function navBtn(page, icon, label, badgeId){
+  return `<button class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-500" data-page="${page}" onclick="navigateTo('${page}')">
+    <i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i><span>${label}</span>
+    ${badgeId ? `<span id="${badgeId}" class="mr-auto bg-watermelon-400 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span>` : ''}
+  </button>`;
+}
+
+/* ===================== NAVIGATION ===================== */
+function navigateTo(page){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => { n.classList.remove('active'); n.classList.add('text-gray-500'); });
+  const navB = document.querySelector(`.nav-item[data-page="${page}"]`);
+  if (navB) { navB.classList.add('active'); navB.classList.remove('text-gray-500'); }
+  document.querySelectorAll('.bnav-item').forEach(n => n.classList.remove('active'));
+  const bnavB = document.querySelector(`.bnav-item[data-bpage="${page}"]`);
+  if (bnavB) bnavB.classList.add('active');
+  if (window.innerWidth < 1024) toggleSidebar(false);
+
+  if (page === 'admin-groups') renderGroups();
+  if (page === 'admin-settings') renderAdminSettings();
+  if (page === 'home') renderTeacherHome();
+  if (page === 'categories') renderCategories();
+  if (page === 'store') renderStore();
+  if (page === 'requests') renderRequests();
+  if (page === 'manage-students') renderManageStudents();
+  if (page === 'transactions') renderTransactions();
+  if (page === 'leaderboard') renderLeaderboard('podium','leaderboardGrid','lbGroupName');
+  if (page === 'settings') renderSettings();
+  if (page === 'student-home') renderStudentHome();
+  if (page === 'student-store') renderStudentStore();
+  if (page === 'student-orders') renderStudentOrders();
+  if (page === 'student-leaderboard') renderLeaderboard('podium2','leaderboardGrid2','lbGroupName2', true);
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function toggleSidebar(forceState){
+  const sb = document.getElementById('sidebar'); const ov = document.getElementById('sidebarOverlay');
+  const isOpen = sb.classList.contains('open');
+  const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+  sb.classList.toggle('open', shouldOpen); ov.classList.toggle('hidden', !shouldOpen);
+}
+
+const GRADE_OPTIONS = {
+  'الابتدائية': ['الأول ابتدائي','الثاني ابتدائي','الثالث ابتدائي','الرابع ابتدائي','الخامس ابتدائي','السادس ابتدائي'],
+  'المتوسطة': ['الأول متوسط','الثاني متوسط','الثالث متوسط'],
+  'الثانوية': ['الأول ثانوي','الثاني ثانوي','الثالث ثانوي']
+};
+function populateGradeOptions(stageSelId, gradeSelId, keepValue){
+  const stageSel=document.getElementById(stageSelId); const gradeSel=document.getElementById(gradeSelId);
+  if(!stageSel||!gradeSel) return;
+  const stage=stageSel.value; const grades=GRADE_OPTIONS[stage]||[];
+  gradeSel.innerHTML = (grades.length? '<option value="">اختر الصف</option>' : '<option value="">اختر المرحلة أولاً</option>') + grades.map(g=>`<option${keepValue===g?' selected':''}>${g}</option>`).join('');
+}
+
+/* ===================== HELPERS ===================== */
+function getInitials(name){ const p=(name||'').trim().split(' '); return p.length>=2 ? p[0][0]+p[1][0] : (p[0]||'؟').substring(0,2); }
+function getAvatarColor(id){ const c=['from-ocean-300 to-ocean-500','from-emerald-300 to-emerald-500','from-violet-300 to-violet-500','from-amber-300 to-amber-500','from-rose-300 to-rose-500','from-cyan-300 to-cyan-500','from-lime-300 to-lime-500','from-fuchsia-300 to-fuchsia-500','from-teal-300 to-teal-500']; return c[(Number(id)||0)%c.length]; }
+function getTimeAgo(date){ const diff=Math.floor((new Date()-new Date(date))/1000); if(diff<60)return'الآن'; if(diff<3600)return`منذ ${Math.floor(diff/60)} دقيقة`; if(diff<86400)return`منذ ${Math.floor(diff/3600)} ساعة`; return`منذ ${Math.floor(diff/86400)} يوم`; }
+function groupById(id){ return DB.groups.find(g=>g.id===id); }
+function studentsOfGroup(gid){ return DB.students.filter(s=>s.groupId===gid); }
+function teachersOfGroup(gid){ return DB.teachers.filter(t=>t.groupId===gid); }
+function showToast(message,type='info'){
+  const container=document.getElementById('toastContainer'); const toast=document.createElement('div');
+  const bgMap={success:'from-emerald-500 to-emerald-600',error:'from-watermelon-500 to-watermelon-600',info:'from-ocean-500 to-ocean-600',warning:'from-sunny-500 to-sunny-600'};
+  const iconMap={success:'check-circle',error:'x-circle',info:'info',warning:'alert-triangle'};
+  toast.className=`toast pointer-events-auto bg-gradient-to-l ${bgMap[type]} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium`;
+  toast.innerHTML=`<i data-lucide="${iconMap[type]}" class="w-5 h-5 flex-shrink-0"></i><span>${message}</span>`;
+  container.appendChild(toast); lucide.createIcons({nodes:toast.querySelectorAll('[data-lucide]')});
+  setTimeout(()=>{toast.classList.add('removing'); setTimeout(()=>toast.remove(),300);},3000);
+}
+function showModal(html){ document.getElementById('modalBody').innerHTML=html; document.getElementById('modalContainer').classList.remove('hidden'); lucide.createIcons({nodes:document.getElementById('modalBody').querySelectorAll('[data-lucide]')}); }
+function closeModal(){ document.getElementById('modalContainer').classList.add('hidden'); }
+function burstConfetti(count){
+  const colors=['#FFD60A','#FF6B6B','#48CAE4','#FF8FA3','#0096C7','#4DD0E1','#FFE082','#80DEEA'];
+  for(let i=0;i<count;i++){ const p=document.createElement('div'); p.className='confetti-piece'; const size=Math.random()*8+5;
+    p.style.width=size+'px'; p.style.height=size+'px'; p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.borderRadius=Math.random()>0.5?'50%':'2px'; p.style.left=(Math.random()*100)+'vw'; p.style.top='-10px';
+    p.style.animationDuration=(Math.random()*1.5+2)+'s'; p.style.animationDelay=(Math.random()*0.5)+'s';
+    document.body.appendChild(p); setTimeout(()=>p.remove(),4000); }
+}
+function animateCounter(elementId,target){
+  const el=document.getElementById(elementId); if(!el) return;
+  const start=parseInt(el.textContent)||0; const diff=target-start; const duration=800; const startTime=performance.now();
+  function upd(now){ const el2=Math.min((now-startTime)/duration,1); const eased=1-Math.pow(1-el2,3);
+    el.textContent=Math.round(start+diff*eased).toLocaleString('ar-SA'); if(el2<1) requestAnimationFrame(upd); }
+  requestAnimationFrame(upd);
+}
+
+/* ===================== ADMIN: GROUPS ===================== */
+function renderGroups(){
+  const grid=document.getElementById('groupsGrid');
+  if (DB.groups.length===0){ grid.innerHTML=`<div class="col-span-2 text-center py-16 text-gray-400 text-sm">لا توجد مجموعات بعد</div>`; return; }
+  grid.innerHTML = DB.groups.map(g=>{
+    const st=studentsOfGroup(g.id), tc=teachersOfGroup(g.id);
+    const total=st.reduce((a,s)=>a+s.points,0);
+    return `<div class="group-card glass-strong rounded-3xl p-5" onclick="openGroupDetail('${g.id}')">
+      <div class="flex items-center justify-between mb-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ocean-400 to-ocean-600 flex items-center justify-center text-white shadow-md"><i data-lucide="waves" class="w-6 h-6"></i></div>
+        <span class="text-[10px] text-gray-400">${new Date(g.createdAt).toLocaleDateString('ar-SA')}</span>
+      </div>
+      <h3 class="font-extrabold text-gray-800 mb-1">${g.name}</h3>
+      <div class="flex items-center gap-4 mt-3 text-xs text-gray-500">
+        <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i>${tc.length} معلم</span>
+        <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i>${st.length} طالب</span>
+        <span class="flex items-center gap-1 text-ocean-600 font-bold"><i data-lucide="star" class="w-3.5 h-3.5"></i>${total}</span>
+      </div>
+    </div>`;
+  }).join('');
+  lucide.createIcons({nodes:grid.querySelectorAll('[data-lucide]')});
+}
+function showAddGroupModal(){
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-4">إضافة مجموعة جديدة</h3>
+    <div class="space-y-3">
+      <input type="text" id="newGroupName" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="اسم المجموعة">
+      <button class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-400 to-ocean-600 text-white font-bold text-sm" onclick="addGroup()">إضافة</button>
+    </div>`);
+}
+async function addGroup(){
+  const name=document.getElementById('newGroupName').value.trim();
+  if(!name){ showToast('أدخل اسم المجموعة','warning'); return; }
+  const id='g_'+crypto.randomUUID();
+  const {error}=await sb.from('groups').insert({id,name});
+  if(error){ showToast('تعذر إنشاء المجموعة','error'); return; }
+  DB.groups.push({id,name,createdAt:Date.now()});
+  closeModal(); renderGroups(); showToast('تم إنشاء المجموعة بنجاح','success');
+}
+let currentGroupDetail=null, groupDetailTab='teachers';
+function openGroupDetail(gid){
+  currentGroupDetail=gid; navigateTo('admin-group-detail');
+}
+function renderGroupDetail(){
+  const g=groupById(currentGroupDetail); if(!g) { navigateTo('admin-groups'); return; }
+  document.getElementById('groupDetailTitle').textContent=g.name;
+  const st=studentsOfGroup(g.id), tc=teachersOfGroup(g.id);
+  document.getElementById('groupDetailSub').textContent=`${tc.length} معلم • ${st.length} طالب`;
+  renderGroupTeachers(); renderGroupStudents();
+}
+function filterGroupDetail(tab){
+  groupDetailTab=tab;
+  document.querySelectorAll('#groupDetailTabs .tab-btn').forEach(b=>{b.classList.remove('active','font-bold');b.classList.add('text-gray-400','font-medium')});
+  const active=document.querySelector(`#groupDetailTabs .tab-btn[data-gtab="${tab}"]`);
+  if(active){active.classList.add('active','font-bold');active.classList.remove('text-gray-400','font-medium')}
+  document.getElementById('groupTeachersPane').classList.toggle('hidden', tab!=='teachers');
+  document.getElementById('groupStudentsPane').classList.toggle('hidden', tab!=='students');
+}
+function renderGroupTeachers(){
+  const list=document.getElementById('groupTeachersList');
+  const tc=teachersOfGroup(currentGroupDetail);
+  if(tc.length===0){ list.innerHTML=`<div class="text-center py-10 text-gray-400 text-sm">لا يوجد معلمون بعد</div>`; return; }
+  list.innerHTML=tc.map(t=>`<div class="glass-strong rounded-2xl p-4 flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${getAvatarColor(t.id.replace(/\\D/g,'')||1)} flex items-center justify-center text-white font-bold text-xs">${getInitials(t.name)}</div>
+    <div class="flex-1 min-w-0"><p class="font-bold text-sm text-gray-800 truncate">${t.name}</p><p class="text-[11px] text-gray-400">@${t.username}</p><p class="text-[10px] text-ocean-500 font-medium truncate" dir="ltr">معرف المعلم: ${t.id}</p></div>
+    <button class="w-8 h-8 rounded-lg bg-watermelon-50 text-watermelon-500 flex items-center justify-center flex-shrink-0" onclick="removeTeacher('${t.id}')"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+  </div>`).join('');
+  lucide.createIcons({nodes:list.querySelectorAll('[data-lucide]')});
+}
+function showAddTeacherModal(){
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-4">إضافة معلم</h3>
+    <div class="space-y-3">
+      <input type="text" id="newTName" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="اسم المعلم">
+      <input type="text" id="newTUser" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="اسم المستخدم">
+      <input type="text" id="newTPass" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="كلمة المرور">
+      <button class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-400 to-ocean-600 text-white font-bold text-sm" onclick="addTeacher()">إضافة</button>
+    </div>`);
+}
+async function addTeacher(){
+  const name=document.getElementById('newTName').value.trim();
+  const username=document.getElementById('newTUser').value.trim();
+  const password=document.getElementById('newTPass').value;
+  if(!name||!username||!password){ showToast('يرجى ملء جميع الحقول','warning'); return; }
+  if(DB.teachers.some(t=>t.username===username)){ showToast('اسم المستخدم مستخدم مسبقاً','error'); return; }
+  const id='t_'+crypto.randomUUID();
+  const {error}=await sb.from('teachers').insert({id, group_id:currentGroupDetail, name, username, password});
+  if(error){ showToast('تعذر إضافة المعلم','error'); return; }
+  DB.teachers.push({id, groupId:currentGroupDetail, name, username, password});
+  closeModal(); renderGroupTeachers(); showToast('تم إضافة المعلم بنجاح','success');
+}
+async function removeTeacher(id){
+  const {error}=await sb.from('teachers').delete().eq('id',id);
+  if(error){ showToast('تعذر حذف المعلم','error'); return; }
+  DB.teachers=DB.teachers.filter(t=>t.id!==id); renderGroupTeachers(); showToast('تم حذف المعلم','info');
+}
+function renderGroupStudents(){
+  const list=document.getElementById('groupStudentsList');
+  const st=studentsOfGroup(currentGroupDetail);
+  if(st.length===0){ list.innerHTML=`<div class="text-center py-10 text-gray-400 text-sm">لا يوجد طلاب بعد</div>`; return; }
+  list.innerHTML=st.map(s=>{
+    const t=DB.teachers.find(t=>t.id===s.teacherId);
+    return `<div class="glass rounded-2xl p-3 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${getAvatarColor(s.id)} flex items-center justify-center text-white font-bold text-xs">${getInitials(s.name)}</div>
+    <div class="flex-1 min-w-0"><p class="text-sm font-bold text-gray-800 truncate">${s.name}</p><p class="text-[11px] text-gray-400 truncate">هوية: ${s.nationalId||'-'} • ${s.grade||'بدون صف'} • م: ${t?t.name:'غير محدد'}</p></div>
+    <span class="text-sm font-extrabold text-ocean-700 flex-shrink-0">${s.points}</span>
+    <button class="w-7 h-7 rounded-lg bg-watermelon-50 text-watermelon-500 flex items-center justify-center flex-shrink-0" onclick="removeStudent(${s.id})"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+  </div>`;
+  }).join('');
+  lucide.createIcons({nodes:list.querySelectorAll('[data-lucide]')});
+}
+async function removeStudent(id){
+  const {error}=await sb.from('students').delete().eq('id',id);
+  if(error){ showToast('تعذر حذف الطالب','error'); return; }
+  DB.students=DB.students.filter(s=>s.id!==id);
+  DB.transactions=DB.transactions.filter(t=>t.studentId!==id);
+  DB.requests=DB.requests.filter(r=>r.studentId!==id);
+  renderGroupStudents(); showToast('تم حذف الطالب','info');
+}
+function showAddStudentModal(){
+  const tOptions=teachersOfGroup(currentGroupDetail);
+  if(tOptions.length===0){ showToast('أضف معلماً لهذه المجموعة أولاً','warning'); return; }
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-4">إضافة طالب</h3>
+    <div class="space-y-3">
+      <input type="text" id="asName" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="اسم الطالب *">
+      <input type="text" id="asNid" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="رقم الهوية * (لتسجيل الدخول)">
+      <input type="tel" id="asParentPhone" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="جوال ولي الأمر *">
+      <input type="tel" id="asStudentPhone" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="جوال الطالب (إن وجد)">
+      <select id="asTeacher" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm appearance-none bg-white/50">
+        <option value="">اسم المعلم *</option>${tOptions.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}
+      </select>
+      <button class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-400 to-ocean-600 text-white font-bold text-sm" onclick="addStudentFromAdmin()">إضافة</button>
+    </div>`);
+}
+async function addStudentFromAdmin(){
+  const name=normText(document.getElementById('asName').value);
+  const nationalId=normNid(document.getElementById('asNid').value);
+  const parentPhone=normPhone(document.getElementById('asParentPhone').value);
+  const studentPhone=normPhone(document.getElementById('asStudentPhone').value);
+  const teacherId=document.getElementById('asTeacher').value;
+  if(!name||!nationalId||!parentPhone||!teacherId){ showToast('يرجى ملء جميع الحقول المطلوبة (*)','warning'); return; }
+  if(DB.students.some(s=>s.nationalId===nationalId)){ showToast('رقم الهوية مستخدم مسبقاً','error'); return; }
+  const {data,error}=await sb.from('students').insert({group_id:currentGroupDetail, teacher_id:teacherId, name, national_id:nationalId, parent_phone:parentPhone, student_phone:studentPhone||null, points:0}).select().single();
+  if(error){ showToast(`حدث خطأ أثناء الحفظ: ${error.message} - ${error.details || ''}`,'error'); return; }
+  DB.students.push({id:data.id, groupId:currentGroupDetail, teacherId, name, nationalId, points:0, parentPhone, studentPhone});
+  closeModal(); renderGroupStudents(); showToast('تم إضافة الطالب بنجاح','success');
+}
+function confirmDeleteGroup(){
+  const g=groupById(currentGroupDetail); if(!g) return;
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-2">حذف "${g.name}"؟</h3>
+    <p class="text-sm text-gray-500 mb-5">سيتم حذف جميع المعلمين والطلاب والبيانات المرتبطة بهذه المجموعة نهائياً.</p>
+    <div class="flex gap-2"><button class="flex-1 py-3 rounded-xl glass text-gray-600 font-bold text-sm" onclick="closeModal()">إلغاء</button>
+    <button class="flex-1 py-3 rounded-xl bg-watermelon-500 text-white font-bold text-sm" onclick="deleteGroup()">حذف</button></div>`);
+}
+function confirmResetGroupPoints(){
+  const g=groupById(currentGroupDetail); if(!g) return;
+  const count=studentsOfGroup(g.id).length;
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-2">إعادة ضبط نقاط "${g.name}"؟</h3>
+    <p class="text-sm text-gray-500 mb-5">سيتم تصفير نقاط جميع طلاب هذه المجموعة (${count} طالب) نهائياً. لن يتم حذف الطلاب أو المعلمين.</p>
+    <div class="flex gap-2"><button class="flex-1 py-3 rounded-xl glass text-gray-600 font-bold text-sm" onclick="closeModal()">إلغاء</button>
+    <button class="flex-1 py-3 rounded-xl bg-amber-500 text-white font-bold text-sm" onclick="resetGroupPoints()">تصفير النقاط</button></div>`);
+}
+async function resetGroupPoints(){
+  const gid=currentGroupDetail;
+  const {error}=await sb.from('students').update({points:0}).eq('group_id',gid);
+  if(error){ showToast('تعذر تصفير نقاط المجموعة','error'); return; }
+  DB.students=DB.students.map(s=>s.groupId===gid ? {...s, points:0} : s);
+  closeModal();
+  renderGroupDetail();
+  if(groupDetailTab==='students') renderGroupStudents();
+  renderGroups();
+  showToast('تم تصفير نقاط المجموعة بنجاح','success');
+}
+async function deleteGroup(){
+  const gid=currentGroupDetail;
+  const {error}=await sb.from('groups').delete().eq('id',gid);
+  if(error){ showToast('تعذر حذف المجموعة','error'); return; }
+  DB.groups=DB.groups.filter(g=>g.id!==gid);
+  DB.teachers=DB.teachers.filter(t=>t.groupId!==gid);
+  DB.students=DB.students.filter(s=>s.groupId!==gid);
+  DB.transactions=DB.transactions.filter(t=>t.groupId!==gid);
+  DB.requests=DB.requests.filter(r=>r.groupId!==gid);
+  closeModal(); navigateTo('admin-groups'); showToast('تم حذف المجموعة','info');
+}
+
+/* ===================== ADMIN: SETTINGS ===================== */
+function renderAdminSettings(){
+  const cur=document.getElementById('curAdminPass'); const nw=document.getElementById('newAdminPass');
+  if(cur) cur.value=''; if(nw) nw.value='';
+}
+async function changeAdminPassword(){
+  const cur=document.getElementById('curAdminPass').value;
+  const next=document.getElementById('newAdminPass').value;
+  if(cur!==DB.admin.password){ showToast('كلمة المرور الحالية غير صحيحة','error'); return; }
+  if(!next || next.length<4){ showToast('كلمة المرور الجديدة قصيرة جداً (٤ أحرف على الأقل)','warning'); return; }
+  const {error}=await sb.from('admin_config').update({password:next}).eq('id',1);
+  if(error){ showToast('تعذر تحديث كلمة المرور','error'); return; }
+  DB.admin.password=next;
+  document.getElementById('curAdminPass').value=''; document.getElementById('newAdminPass').value='';
+  showToast('تم تحديث كلمة المرور بنجاح','success');
+}
+
+/* ---- bulk excel import ---- */
+function showBulkImportModal(){
+  if(teachersOfGroup(currentGroupDetail).length===0){ showToast('أضف معلماً لهذه المجموعة أولاً','warning'); return; }
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-2">استيراد الطلاب من إكسل</h3>
+    <p class="text-xs text-gray-500 mb-4">الأعمدة المطلوبة: اسم الطالب، رقم الهوية، جوال ولي الأمر، جوال الطالب، اسم المعلم.<br>يمكن كتابة اسم المعلم الكامل أو اسم المستخدم الخاص به، طالما يطابق أحد معلمي هذه المجموعة.</p>
+    <button class="text-xs font-bold text-ocean-600 mb-4 flex items-center gap-1.5" onclick="downloadTemplate()"><i data-lucide="download" class="w-3.5 h-3.5"></i>تحميل نموذج إكسل</button>
+    <div class="drop-zone rounded-2xl p-6 text-center mb-3" id="dropZone">
+      <i data-lucide="file-spreadsheet" class="w-8 h-8 text-ocean-400 mx-auto mb-2"></i>
+      <p class="text-xs text-gray-500 mb-2">اسحب ملف الإكسل هنا أو</p>
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelFile(this.files[0])">
+      <button class="px-4 py-2 rounded-xl bg-ocean-500 text-white text-xs font-bold" onclick="document.getElementById('excelFile').click()">اختر ملف</button>
+    </div>
+    <div id="importPreview"></div>`);
+  const dz=document.getElementById('dropZone');
+  dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('drag');});
+  dz.addEventListener('dragleave', ()=>dz.classList.remove('drag'));
+  dz.addEventListener('drop', e=>{ e.preventDefault(); dz.classList.remove('drag'); if(e.dataTransfer.files[0]) handleExcelFile(e.dataTransfer.files[0]); });
+}
+function downloadTemplate(){
+  const groupTeachers=teachersOfGroup(currentGroupDetail);
+  const sampleTeacherName=groupTeachers.length>0?groupTeachers[0].name:'اسم المعلم';
+  const rows=[
+    ['اسم الطالب','رقم الهوية','جوال ولي الأمر','جوال الطالب','اسم المعلم'],
+    ['مثال: أحمد محمد العتيبي','1000000099','0501234567','0559876543',sampleTeacherName],
+    ['','','','',''],
+    ['قائمة معلمي هذه المجموعة (اكتب الاسم كما هو، أو اسم المستخدم):','','','',''],
+    ['اسم المعلم','اسم المستخدم','','','']
+  ];
+  groupTeachers.forEach(t=>rows.push([t.name,t.username,'','','']));
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=[{wch:28},{wch:18},{wch:18},{wch:18},{wch:28}];
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'الطلاب');
+  XLSX.writeFile(wb, 'نموذج_استيراد_الطلاب.xlsx');
+}
+let pendingImport=[]; let pendingImportErrors=0; let pendingImportErrorDetails=[];
+/* normalize helper: trim + collapse spaces + strip Arabic diacritics/tatweel so names/usernames match reliably */
+function normText(v){ return String(v==null?'':v).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim(); }
+function normHeader(v){ return normText(v).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\s\-_.,:;!?()\/\\[\]{}'\"]/g,''); }
+function findHeaderKey(keys, exactAliases, containsAliases=[]){
+  const normKeys=keys.map(k=>({raw:k,n:normHeader(k)}));
+  for(const alias of exactAliases){ const hit=normKeys.find(x=>x.n===alias); if(hit) return hit.raw; }
+  for(const alias of containsAliases){ const hit=normKeys.find(x=>x.n.includes(alias)); if(hit) return hit.raw; }
+  return null;
+}
+/* Saudi mobile numbers are 10 digits starting with 0. Excel often stores phone-like columns as numbers,
+   which silently strips the leading zero (e.g. 0569229785 -> 569229785). Restore it when we can safely infer it. */
+function normPhone(v){
+  let s=String(v==null?'':v).trim().replace(/[^\d]/g,'');
+  if(!s) return '';
+  if(s.length===9 && /^5/.test(s)) s='0'+s; // 9-digit mobile missing leading 0
+  return s;
+}
+function normNid(v){
+  // national_id/iqama is 10 digits; guard against the same leading-zero loss and any stray non-digits
+  let s=String(v==null?'':v).trim().replace(/[^\d]/g,'');
+  if(s.length===9) s='0'+s;
+  return s;
+}
+function handleExcelFile(file){
+  if(!file) return;
+  const groupTeachers=teachersOfGroup(currentGroupDetail);
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(e.target.result, {type:'array'});
+      const sheet=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(sheet, {defval:''});
+      pendingImport=[]; pendingImportErrors=0; pendingImportErrorDetails=[];
+      rows.forEach((row,idx)=>{
+        const rowNum=idx+2; // +2 accounts for header row + 0-index
+        const keys=Object.keys(row);
+        const nameKey=findHeaderKey(keys,['اسمالطالب','الاسم','name','studentname','fullname'],['student','full']);
+        const nidKey=findHeaderKey(keys,['رقمالهوية','رقمالهويه','nationalid','nid','iqama','id','studentid'],['national','هوية','هويه']);
+        const parentPhoneKey=findHeaderKey(keys,['جوالوليالامر','جوالالامر','parentphone','parentmobile','phone','mobile','guardianphone'],['ولي','parent','guardian']);
+        const studentPhoneKey=findHeaderKey(keys,['جوالالطالب','studentphone','studentmobile','phone2','mobile2'],['student','طالب']);
+        const stageKey=findHeaderKey(keys,['المرحلةالدراسية','المرحلة','stage'],['stage','مرحلة']);
+        const gradeKey=findHeaderKey(keys,['الصفالدراسي','الصف','grade'],['grade','صف']);
+        const teacherUserKey=findHeaderKey(keys,['اسمالمعلم','معلم','teachername','teacher','username','user','اسمالمستخدم'],['teacher','user','معلم']);
+        const name=nameKey?normText(row[nameKey]):'';
+        const nid=nidKey?normNid(row[nidKey]):'';
+        const parentPhone=parentPhoneKey?normPhone(row[parentPhoneKey]):'';
+        const studentPhone=studentPhoneKey?normPhone(row[studentPhoneKey]):'';
+        const stage=stageKey?normText(row[stageKey]):'';
+        const grade=gradeKey?normText(row[gradeKey]):'';
+        const teacherRaw=teacherUserKey?normText(row[teacherUserKey]):'';
+        if(!name && !nid && !teacherRaw) return; // fully empty row, ignore silently
+        if(!name || !nid || !parentPhone){
+          pendingImportErrors++;
+          pendingImportErrorDetails.push(`الصف ${rowNum}: بيانات ناقصة (${!name?'الاسم':''}${!nid?' رقم الهوية':''}${!parentPhone?' جوال ولي الأمر':''})`);
+          return;
+        }
+        const defaultTeacher=groupTeachers.length===1 ? groupTeachers[0] : null;
+        const teacher=teacherRaw
+          ? groupTeachers.find(t=>normHeader(t.username)===normHeader(teacherRaw) || normHeader(t.name)===normHeader(teacherRaw))
+          : defaultTeacher;
+        if(!teacher){
+          pendingImportErrors++;
+          pendingImportErrorDetails.push(`الصف ${rowNum}: لا يوجد معلم مطابق لـ "${teacherRaw || 'غير مذكور'}" في هذه المجموعة`);
+          return;
+        }
+        pendingImport.push({name, nationalId:nid, parentPhone, studentPhone, stage, grade, teacherId:teacher.id, teacherName:teacher.name});
+      });
+      renderImportPreview();
+    }catch(err){ showToast('تعذر قراءة الملف، تأكد من الصيغة: '+err.message,'error'); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+function renderImportPreview(){
+  const el=document.getElementById('importPreview');
+  const errNote = pendingImportErrors>0 ? `<div class="text-xs text-watermelon-500 mb-2"><p class="font-bold">تم تجاهل ${pendingImportErrors} صف:</p><ul class="mt-1 space-y-0.5 max-h-24 overflow-y-auto">${pendingImportErrorDetails.map(m=>`<li>• ${m}</li>`).join('')}</ul></div>` : '';
+  if(pendingImport.length===0){ el.innerHTML=errNote+`<p class="text-xs text-watermelon-500 mt-2">لم يتم العثور على صفوف صالحة</p>`; return; }
+  el.innerHTML=errNote+`<p class="text-xs font-bold text-emerald-600 mb-2">تم العثور على ${pendingImport.length} طالب صالح للاستيراد</p>
+    <div class="max-h-40 overflow-y-auto space-y-1 mb-3">${pendingImport.slice(0,8).map(p=>`<div class="text-[11px] glass rounded-lg px-3 py-1.5 flex justify-between"><span>${p.name}</span><span class="text-gray-400">${p.teacherName}</span></div>`).join('')}${pendingImport.length>8?`<p class="text-[10px] text-gray-400 text-center">و ${pendingImport.length-8} آخرين...</p>`:''}</div>
+    <button class="w-full py-3 rounded-xl bg-gradient-to-l from-emerald-400 to-emerald-600 text-white font-bold text-sm" onclick="confirmBulkImport()">استيراد ${pendingImport.length} طالب</button>`;
+}
+async function confirmBulkImport(){
+  const toInsert=[]; let skipped=0;
+  pendingImport.forEach(p=>{
+    if(DB.students.some(s=>s.nationalId===p.nationalId)){ skipped++; return; }
+    toInsert.push({group_id:currentGroupDetail, name:p.name, national_id:p.nationalId, parent_phone:p.parentPhone, points:0, teacher_id:p.teacherId, student_phone:p.studentPhone||null});
+  });
+  if(toInsert.length===0){ showToast('لا يوجد طلاب جدد للاستيراد (كلهم مكررون)','warning'); pendingImport=[]; closeModal(); return; }
+  const {data,error}=await sb.from('students').insert(toInsert).select();
+  if(error){ showToast(`تعذر الاستيراد: ${error.message}${error.details?' - '+error.details:''}`,'error'); return; }
+  data.forEach(d=>{
+    const source = pendingImport.find(p=>p.nationalId===d.national_id);
+    DB.students.push({id:d.id, groupId:d.group_id, teacherId:source?source.teacherId:null, name:d.name, nationalId:d.national_id, points:d.points, grade:source?source.grade:'', stage:source?source.stage:'', parentPhone:d.parent_phone, studentPhone:source?source.studentPhone:null});
+  });
+  pendingImport=[]; closeModal(); renderGroupStudents();
+  showToast(`تم استيراد ${data.length} طالب${skipped?` (تم تجاهل ${skipped} مكرر)`:''}`, 'success');
+  if(data.length>0) burstConfetti(Math.min(data.length,30));
+}
+
+/* ===================== TEACHER: HOME / GRANTING ===================== */
+let selectedCategory=null; let selectedStudents=new Set();
+function renderTeacherHome(){
+  const t=DB.teachers.find(t=>t.id===session.teacherId); const g=groupById(session.groupId);
+  document.getElementById('teacherHomeName').textContent=t?t.name:session.name;
+  document.getElementById('teacherHomeGroup').textContent=g?g.name:'';
+  const st=studentsOfGroup(session.groupId);
+  const tx=DB.transactions.filter(x=>x.groupId===session.groupId);
+  const granted=tx.filter(x=>x.points>0).reduce((a,x)=>a+x.points,0);
+  const deducted=Math.abs(tx.filter(x=>x.points<0).reduce((a,x)=>a+x.points,0));
+  animateCounter('totalGranted', granted); animateCounter('totalDeducted', deducted);
+  renderCategoryDropdown(); renderStudents();
+}
+function toggleDropdown(){
+  const open=document.getElementById('categoryList').classList.contains('hidden');
+  document.getElementById('categoryList').classList.toggle('hidden', !open);
+  document.getElementById('categoryChevron').style.transform= open ? 'rotate(180deg)' : '';
+}
+function selectCategory(catId){
+  selectedCategory = DB.catalog.categories.find(c=>c.id===catId);
+  const label=document.getElementById('categoryLabel');
+  label.textContent=selectedCategory.name+' (+'+selectedCategory.points+' نقطة)';
+  label.classList.remove('text-gray-400'); label.classList.add('text-gray-800');
+  document.getElementById('categoryList').classList.add('hidden');
+  document.getElementById('categoryChevron').style.transform='';
+  updateGrantButton();
+}
+function renderCategoryDropdown(){
+  const list=document.getElementById('categoryList');
+  list.innerHTML=DB.catalog.categories.map(c=>`<button class="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-ocean-50 transition-colors text-right" onclick="selectCategory(${c.id})">
+    <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center flex-shrink-0"><i data-lucide="${c.icon}" class="w-4 h-4 text-white"></i></div>
+    <span class="font-medium text-gray-700">${c.name}</span><span class="mr-auto text-xs font-bold text-ocean-600 bg-ocean-50 px-2 py-0.5 rounded-full">+${c.points}</span>
+  </button>`).join('');
+  lucide.createIcons({nodes:list.querySelectorAll('[data-lucide]')});
+}
+function renderStudents(){
+  const container=document.getElementById('studentList');
+  const st=studentsOfGroup(session.groupId);
+  if(st.length===0){ container.innerHTML=`<div class="text-center py-16"><p class="text-gray-500 font-medium">لا يوجد طلاب في مجموعتك بعد</p><button class="mt-4 px-6 py-2.5 rounded-xl bg-ocean-500 text-white text-sm font-bold" onclick="navigateTo('add-student')">إضافة طالب</button></div>`; return; }
+  container.innerHTML=st.map(s=>{
+    const isSel=selectedStudents.has(s.id);
+    return `<div class="student-row glass rounded-2xl p-3.5 flex items-center gap-3 border-2 ${isSel?'selected border-ocean-300':'border-transparent'}" data-id="${s.id}" onclick="toggleStudent(${s.id})">
+      <div class="custom-check ${isSel?'checked':''}" onclick="event.stopPropagation();toggleStudent(${s.id})"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${getAvatarColor(s.id)} flex items-center justify-center text-white font-bold text-xs shadow-sm flex-shrink-0">${getInitials(s.name)}</div>
+      <div class="flex-1 min-w-0"><p class="text-sm font-bold text-gray-800 truncate">${s.name}</p><p class="text-[11px] text-gray-400">#</p></div>
+      <div class="text-left flex-shrink-0 relative"><span class="text-base font-extrabold text-ocean-700">${s.points}</span><span class="text-[10px] text-gray-400 block">نقطة</span></div>
+    </div>`;
+  }).join('');
+}
+function toggleStudent(id){ if(selectedStudents.has(id)) selectedStudents.delete(id); else selectedStudents.add(id); renderStudents(); updateSelectionInfo(); updateGrantButton(); }
+function clearSelection(){ selectedStudents.clear(); renderStudents(); updateSelectionInfo(); updateGrantButton(); }
+function updateSelectionInfo(){ const info=document.getElementById('selectionInfo'); const count=selectedStudents.size; if(count>0){info.style.display='flex'; document.getElementById('selectedCount').textContent=count;} else info.style.display='none'; }
+function updateGrantButton(){ const btn=document.getElementById('grantBtn'); const can=selectedCategory && selectedStudents.size>0; btn.disabled=!can; btn.classList.toggle('opacity-50',!can); btn.classList.toggle('cursor-not-allowed',!can); btn.classList.toggle('pulse-glow',can); }
+async function grantPoints(){
+  if(!selectedCategory || selectedStudents.size===0) return;
+  const pts=selectedCategory.points; const ids=[...selectedStudents]; const count=ids.length;
+  const btn=document.getElementById('grantBtn'); btn.disabled=true;
+  try{
+    await Promise.all(ids.map(id=>{
+      const student=DB.students.find(s=>s.id===id);
+      return sb.from('students').update({points:student.points+pts}).eq('id',id);
+    }));
+    const txRows=ids.map(id=>{ const student=DB.students.find(s=>s.id===id);
+      return {group_id:session.groupId, student_id:id, student_name:student.name, type:'grant', reason:selectedCategory.name, points:pts, teacher:session.name}; });
+    const {data:txData, error:txErr}=await sb.from('transactions').insert(txRows).select();
+    if(txErr) throw txErr;
+    ids.forEach(id=>{ const student=DB.students.find(s=>s.id===id); student.points+=pts; });
+    txData.forEach(t=>DB.transactions.unshift({id:t.id,groupId:t.group_id,studentId:t.student_id,studentName:t.student_name,type:t.type,reason:t.reason,points:t.points,date:t.date,teacher:t.teacher}));
+    ids.forEach(id=>{
+      const row=document.querySelector(`.student-row[data-id="${id}"]`);
+      if(row){ const f=document.createElement('div'); f.className='floating-pts'; f.textContent='+'+pts; row.style.position='relative'; row.appendChild(f); setTimeout(()=>f.remove(),1200); }
+    });
+    showToast(`تم منح ${count} طالب ${pts} نقطة لكل منهم`,'success'); burstConfetti(count>=5?40:15);
+    selectedStudents.clear(); selectedCategory=null;
+    document.getElementById('categoryLabel').textContent='اختر بند المنح';
+    document.getElementById('categoryLabel').classList.add('text-gray-400'); document.getElementById('categoryLabel').classList.remove('text-gray-800');
+    renderStudents(); updateSelectionInfo();
+    renderTeacherHome();
+  }catch(e){
+    showToast('حدث خطأ أثناء منح النقاط، حاول مجدداً','error');
+  }finally{
+    updateGrantButton();
+  }
+}
+
+/* ===================== TEACHER: MANAGE STUDENTS (grant/deduct for whole group) ===================== */
+let mgmtMode='grant'; let mgmtSelectedCategory=null; let mgmtSelectedStudents=new Set();
+function setMgmtMode(mode){
+  mgmtMode=mode;
+  const gTab=document.getElementById('mgmtGrantTab'), dTab=document.getElementById('mgmtDeductTab');
+  gTab.classList.toggle('active-grant', mode==='grant'); gTab.classList.toggle('text-gray-500', mode!=='grant');
+  dTab.classList.toggle('active-deduct', mode==='deduct'); dTab.classList.toggle('text-gray-500', mode!=='deduct');
+  document.getElementById('mgmtGrantPanel').classList.toggle('hidden', mode!=='grant');
+  document.getElementById('mgmtDeductPanel').classList.toggle('hidden', mode!=='deduct');
+  updateMgmtApplyButton();
+}
+function toggleMgmtDropdown(){
+  const open=document.getElementById('mgmtCategoryList').classList.contains('hidden');
+  document.getElementById('mgmtCategoryList').classList.toggle('hidden', !open);
+  document.getElementById('mgmtCategoryChevron').style.transform= open?'rotate(180deg)':'';
+}
+function renderMgmtCategoryDropdown(){
+  const list=document.getElementById('mgmtCategoryList');
+  list.innerHTML=DB.catalog.categories.map(c=>`<button class="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-ocean-50 transition-colors text-right" onclick="selectMgmtCategory(${c.id})">
+    <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center flex-shrink-0"><i data-lucide="${c.icon}" class="w-4 h-4 text-white"></i></div>
+    <span class="font-medium text-gray-700">${c.name}</span><span class="mr-auto text-xs font-bold text-ocean-600 bg-ocean-50 px-2 py-0.5 rounded-full">+${c.points}</span>
+  </button>`).join('');
+  lucide.createIcons({nodes:list.querySelectorAll('[data-lucide]')});
+}
+function selectMgmtCategory(catId){
+  mgmtSelectedCategory=DB.catalog.categories.find(c=>c.id===catId);
+  const label=document.getElementById('mgmtCategoryLabel');
+  label.textContent=mgmtSelectedCategory.name+' (+'+mgmtSelectedCategory.points+' نقطة)';
+  label.classList.remove('text-gray-400'); label.classList.add('text-gray-800');
+  document.getElementById('mgmtCategoryList').classList.add('hidden');
+  document.getElementById('mgmtCategoryChevron').style.transform='';
+  updateMgmtApplyButton();
+}
+function renderMgmtStudentList(){
+  const container=document.getElementById('mgmtStudentList');
+  const st=studentsOfGroup(session.groupId);
+  if(st.length===0){ container.innerHTML=`<div class="text-center py-16 text-gray-400 text-sm">لا يوجد طلاب في هذه المجموعة</div>`; return; }
+  const curId=session.teacherId;
+  const byTeacher={};
+  st.forEach(s=>{ const key=s.teacherId||'__none__'; (byTeacher[key]=byTeacher[key]||[]).push(s); });
+  const sections=[];
+  if(byTeacher[curId]) sections.push({id:curId, mine:true});
+  Object.keys(byTeacher).forEach(k=>{ if(k!==curId && k!=='__none__') sections.push({id:k, mine:false}); });
+  if(byTeacher['__none__']) sections.push({id:'__none__', mine:false});
+  let html='';
+  sections.forEach(sec=>{
+    const students=byTeacher[sec.id];
+    if(!students || students.length===0) return;
+    const teacherName = sec.mine ? 'طلابك' : (sec.id==='__none__' ? 'بدون معلم' : (DB.teachers.find(t=>t.id===sec.id)?.name || 'معلم محذوف'));
+    const count = students.length;
+    const headerBg = sec.mine ? 'bg-ocean-50' : 'bg-gray-50';
+    const headerTxt = sec.mine ? 'text-ocean-700' : 'text-gray-500';
+    const dot = sec.mine ? 'bg-ocean-500' : 'bg-gray-300';
+    html += `<div class="flex items-center gap-2 ${headerBg} rounded-xl px-3 py-2 mb-1.5 mt-2">
+      <span class="w-1.5 h-1.5 rounded-full ${dot}"></span>
+      <span class="text-xs font-bold ${headerTxt}">${teacherName}</span>
+      <span class="text-[10px] ${headerTxt} opacity-70">(${count})</span>
+    </div>`;
+    html += students.map(s=>{
+      const isSel=mgmtSelectedStudents.has(s.id);
+      const t=DB.teachers.find(t=>t.id===s.teacherId);
+      const isMine=s.teacherId===session.teacherId;
+      return `<div class="student-row glass rounded-2xl p-3.5 flex items-center gap-3 border-2 ${isSel?'selected border-ocean-300':'border-transparent'}" data-mid="${s.id}" onclick="toggleMgmtStudent(${s.id})">
+        <div class="custom-check ${isSel?'checked':''}" onclick="event.stopPropagation();toggleMgmtStudent(${s.id})"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${getAvatarColor(s.id)} flex items-center justify-center text-white font-bold text-xs shadow-sm flex-shrink-0">${getInitials(s.name)}</div>
+        <div class="flex-1 min-w-0"><p class="text-sm font-bold text-gray-800 truncate">${s.name}</p><p class="text-[11px] text-gray-400 truncate">${isMine?'<span class="text-ocean-600 font-bold">طالبك</span>':(t?t.name:'غير محدد')}</p></div>
+        <div class="text-left flex-shrink-0 relative"><span class="text-base font-extrabold text-ocean-700">${s.points}</span><span class="text-[10px] text-gray-400 block">نقطة</span></div>
+      </div>`;
+    }).join('');
+  });
+  container.innerHTML=html;
+}
+function toggleMgmtStudent(id){ if(mgmtSelectedStudents.has(id)) mgmtSelectedStudents.delete(id); else mgmtSelectedStudents.add(id); renderMgmtStudentList(); updateMgmtSelectionInfo(); updateMgmtApplyButton(); }
+function clearMgmtSelection(){ mgmtSelectedStudents.clear(); renderMgmtStudentList(); updateMgmtSelectionInfo(); updateMgmtApplyButton(); }
+function updateMgmtSelectionInfo(){ const info=document.getElementById('mgmtSelectionInfo'); const count=mgmtSelectedStudents.size; if(count>0){info.style.display='flex'; document.getElementById('mgmtSelectedCount').textContent=count;} else info.style.display='none'; }
+function updateMgmtApplyButton(){
+  const btn=document.getElementById('mgmtApplyBtn'); if(!btn) return;
+  let can=mgmtSelectedStudents.size>0;
+  if(mgmtMode==='grant'){ can = can && !!mgmtSelectedCategory; }
+  else { const amtEl=document.getElementById('mgmtDeductAmount'); const amt=parseInt(amtEl?amtEl.value:0); can = can && amt>0; }
+  btn.textContent = mgmtMode==='grant' ? 'منح النقاط' : 'خصم النقاط';
+  btn.disabled=!can; btn.classList.toggle('opacity-50',!can); btn.classList.toggle('cursor-not-allowed',!can);
+  if(mgmtMode==='deduct'){ btn.classList.remove('from-ocean-400','to-ocean-600'); btn.classList.add('from-watermelon-400','to-watermelon-600'); }
+  else { btn.classList.add('from-ocean-400','to-ocean-600'); btn.classList.remove('from-watermelon-400','to-watermelon-600'); }
+}
+function renderManageStudents(){
+  setMgmtMode(mgmtMode);
+  renderMgmtCategoryDropdown(); renderMgmtStudentList(); updateMgmtSelectionInfo(); updateMgmtApplyButton();
+}
+async function applyMgmtAction(){
+  if(mgmtSelectedStudents.size===0) return;
+  const ids=[...mgmtSelectedStudents];
+  const btn=document.getElementById('mgmtApplyBtn'); btn.disabled=true;
+  try{
+    if(mgmtMode==='grant'){
+      if(!mgmtSelectedCategory) return;
+      const pts=mgmtSelectedCategory.points;
+      await Promise.all(ids.map(id=>{ const student=DB.students.find(s=>s.id===id); return sb.from('students').update({points:student.points+pts}).eq('id',id); }));
+      const txRows=ids.map(id=>{ const student=DB.students.find(s=>s.id===id); return {group_id:session.groupId, student_id:id, student_name:student.name, type:'grant', reason:mgmtSelectedCategory.name, points:pts, teacher:session.name}; });
+      const {data:txData,error:txErr}=await sb.from('transactions').insert(txRows).select();
+      if(txErr) throw txErr;
+      ids.forEach(id=>{ const student=DB.students.find(s=>s.id===id); student.points+=pts; });
+      txData.forEach(t=>DB.transactions.unshift({id:t.id,groupId:t.group_id,studentId:t.student_id,studentName:t.student_name,type:t.type,reason:t.reason,points:t.points,date:t.date,teacher:t.teacher}));
+      ids.forEach(id=>{ const row=document.querySelector(`.student-row[data-mid="${id}"]`); if(row){ const f=document.createElement('div'); f.className='floating-pts'; f.textContent='+'+pts; row.style.position='relative'; row.appendChild(f); setTimeout(()=>f.remove(),1200); } });
+      showToast(`تم منح ${ids.length} طالب ${pts} نقطة`,'success'); burstConfetti(ids.length>=5?40:15);
+      mgmtSelectedCategory=null;
+      document.getElementById('mgmtCategoryLabel').textContent='اختر بند المنح';
+      document.getElementById('mgmtCategoryLabel').classList.add('text-gray-400'); document.getElementById('mgmtCategoryLabel').classList.remove('text-gray-800');
+    } else {
+      const reason=document.getElementById('mgmtDeductReason').value.trim() || 'خصم يدوي';
+      const amt=parseInt(document.getElementById('mgmtDeductAmount').value);
+      if(!amt||amt<1){ showToast('أدخل عدد النقاط المراد خصمها','warning'); return; }
+      await Promise.all(ids.map(id=>{ const student=DB.students.find(s=>s.id===id); const newPts=Math.max(0, student.points-amt); return sb.from('students').update({points:newPts}).eq('id',id); }));
+      const txRows=ids.map(id=>{ const student=DB.students.find(s=>s.id===id); const applied=Math.min(amt, student.points); return {group_id:session.groupId, student_id:id, student_name:student.name, type:'deduct', reason, points:-applied, teacher:session.name}; });
+      const {data:txData,error:txErr}=await sb.from('transactions').insert(txRows).select();
+      if(txErr) throw txErr;
+      ids.forEach(id=>{ const student=DB.students.find(s=>s.id===id); student.points=Math.max(0, student.points-amt); });
+      txData.forEach(t=>DB.transactions.unshift({id:t.id,groupId:t.group_id,studentId:t.student_id,studentName:t.student_name,type:t.type,reason:t.reason,points:t.points,date:t.date,teacher:t.teacher}));
+      ids.forEach(id=>{ const row=document.querySelector(`.student-row[data-mid="${id}"]`); if(row){ const f=document.createElement('div'); f.className='floating-pts'; f.style.color='#E63946'; f.textContent='-'+amt; row.style.position='relative'; row.appendChild(f); setTimeout(()=>f.remove(),1200); } });
+      showToast(`تم خصم النقاط من ${ids.length} طالب`,'warning');
+      document.getElementById('mgmtDeductReason').value=''; document.getElementById('mgmtDeductAmount').value='';
+    }
+    mgmtSelectedStudents.clear();
+    renderMgmtStudentList(); updateMgmtSelectionInfo();
+  }catch(e){
+    showToast('حدث خطأ أثناء التنفيذ، حاول مجدداً','error');
+  }finally{
+    updateMgmtApplyButton();
+  }
+}
+
+/* ===================== TEACHER: CATEGORIES ===================== */
+function renderCategories(){
+  const container=document.getElementById('categoriesList');
+  container.innerHTML=DB.catalog.categories.map(c=>`<div class="glass-strong rounded-2xl p-4 flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${c.color} flex items-center justify-center shadow-md flex-shrink-0"><i data-lucide="${c.icon}" class="w-6 h-6 text-white"></i></div>
+    <div class="flex-1 min-w-0"><p class="font-bold text-gray-800">${c.name}</p><p class="text-xs text-gray-400 mt-0.5">يُمنح للطلاب عند التحقق</p></div>
+    <div class="text-left flex-shrink-0"><span class="text-lg font-extrabold text-ocean-600">+${c.points}</span><p class="text-[10px] text-gray-400">نقطة</p></div>
+  </div>`).join('');
+  lucide.createIcons({nodes:container.querySelectorAll('[data-lucide]')});
+}
+function showAddCategoryModal(){
+  showModal(`<h3 class="font-bold text-lg text-gray-800 mb-4">إضافة بند جديد</h3><div class="space-y-3">
+    <input type="text" id="newCatName" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="مثال: تكريم خاص">
+    <input type="number" id="newCatPoints" min="1" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" placeholder="عدد النقاط">
+    <button class="w-full py-3 rounded-xl bg-gradient-to-l from-ocean-400 to-ocean-600 text-white font-bold text-sm" onclick="addCategory()">إضافة</button></div>`);
+}
+async function addCategory(){
+  const name=document.getElementById('newCatName').value.trim();
+  const points=parseInt(document.getElementById('newCatPoints').value);
+  if(!name||!points||points<1){ showToast('يرجى ملء جميع الحقول بشكل صحيح','warning'); return; }
+  const icons=['sparkles','heart','zap','gem','crown','flame']; const colors=['from-pink-400 to-pink-600','from-indigo-400 to-indigo-600','from-orange-400 to-orange-600','from-teal-400 to-teal-600','from-yellow-400 to-yellow-600','from-red-400 to-red-600'];
+  const idx=DB.catalog.categories.length%icons.length;
+  const {data,error}=await sb.from('categories').insert({name, icon:icons[idx], points, color:colors[idx]}).select().single();
+  if(error){ showToast('تعذر إضافة البند','error'); return; }
+  DB.catalog.categories.push({id:data.id, name, icon:icons[idx], points, color:colors[idx]});
+  closeModal(); renderCategories(); renderCategoryDropdown(); showToast('تم إضافة البند بنجاح','success'); burstConfetti(10);
+}
+
+/* ===================== STORE (shared catalog, teacher view) ===================== */
+function renderStore(){
+  document.getElementById('storeSubtitle').textContent='المنتجات المتاحة لطلاب مجموعتك';
+  const grid=document.getElementById('storeGrid');
+  grid.innerHTML=DB.catalog.products.map(p=>`<div class="product-card glass-strong rounded-2xl overflow-hidden">
+    <div class="relative h-28 overflow-hidden"><img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy"><div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-lg px-2 py-0.5 text-[10px] font-bold text-ocean-700 shadow-sm">متبقي ${p.qty}</div></div>
+    <div class="p-3"><h4 class="font-bold text-sm text-gray-800 truncate">${p.name}</h4><p class="text-[11px] text-gray-400 mt-0.5 line-clamp-1">${p.descc}</p>
+    <div class="flex items-center justify-between mt-3"><div class="flex items-center gap-1"><i data-lucide="coins" class="w-3.5 h-3.5 text-sunny-500"></i><span class="text-sm font-extrabold text-ocean-700">${p.points}</span></div></div></div>
+  </div>`).join('');
+  lucide.createIcons({nodes:grid.querySelectorAll('[data-lucide]')});
+}
+
+/* ===================== TEACHER: REQUESTS ===================== */
+let requestFilter='pending';
+function filterRequests(f){
+  requestFilter=f;
+  document.querySelectorAll('#requestTabs .tab-btn').forEach(b=>{b.classList.remove('active','font-bold'); b.classList.add('text-gray-400','font-medium');});
+  const a=document.querySelector(`#requestTabs .tab-btn[data-filter="${f}"]`); if(a){a.classList.add('active','font-bold'); a.classList.remove('text-gray-400','font-medium');}
+  renderRequests();
+}
+function renderRequests(){
+  const container=document.getElementById('requestsList');
+  const all=DB.requests.filter(r=>r.groupId===session.groupId);
+  const filtered=all.filter(r=>r.status===requestFilter);
+  const badge=document.getElementById('requestsBadge');
+  const badgeM=document.getElementById('requestsBadgeMobile');
+  const pendingCount=all.filter(r=>r.status==='pending').length;
+  if(badge){ if(pendingCount>0){badge.textContent=pendingCount; badge.classList.remove('hidden');} else badge.classList.add('hidden'); }
+  if(badgeM){ badgeM.style.display = pendingCount>0 ? 'flex' : 'none'; }
+  if(filtered.length===0){ const msgs={pending:'لا توجد طلبات معلّقة',approved:'لا توجد طلبات مقبولة',delivered:'لا توجد طلبات مُسلّمة',rejected:'لا توجد طلبات مرفوضة'}; container.innerHTML=`<div class="text-center py-12"><p class="text-gray-500 font-medium text-sm">${msgs[requestFilter]}</p></div>`; return; }
+  const statusMap={pending:{label:'معلّق',bg:'bg-sunny-100',text:'text-sunny-600'},approved:{label:'مقبول',bg:'bg-emerald-100',text:'text-emerald-600'},delivered:{label:'مُسلّم',bg:'bg-ocean-100',text:'text-ocean-600'},rejected:{label:'مرفوض',bg:'bg-red-100',text:'text-red-500'}};
+  container.innerHTML=filtered.map(r=>{
+    const student=DB.students.find(s=>s.id===r.studentId); const product=DB.catalog.products.find(p=>p.id===r.productId); const st=statusMap[r.status];
+    let actions='';
+    if(r.status==='pending') actions=`<button class="flex-1 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold" onclick="updateRequest(${r.id},'approved')">قبول</button><button class="flex-1 py-2 rounded-xl bg-watermelon-400 text-white text-xs font-bold" onclick="updateRequest(${r.id},'rejected')">رفض</button>`;
+    else if(r.status==='approved') actions=`<button class="flex-1 py-2 rounded-xl bg-ocean-500 text-white text-xs font-bold" onclick="updateRequest(${r.id},'delivered')">تأكيد التسليم</button>`;
+    return `<div class="glass-strong rounded-2xl p-4"><div class="flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br ${getAvatarColor(r.studentId)} flex items-center justify-center text-white font-bold text-xs flex-shrink-0">${student?getInitials(student.name):'؟؟'}</div>
+      <div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><p class="font-bold text-sm text-gray-800">${student?student.name:'طالب محذوف'}</p><span class="${st.bg} ${st.text} text-[10px] font-bold px-2 py-0.5 rounded-full">${st.label}</span></div>
+      <p class="text-xs text-gray-400 mt-0.5">يطالب بـ: ${product?product.name:'منتج محذوف'} (${product?product.points:'؟'} نقطة)</p><p class="text-[10px] text-gray-300 mt-1">${getTimeAgo(r.date)}</p></div></div>${actions?`<div class="flex gap-2 mt-3">${actions}</div>`:''}</div>`;
+  }).join('');
+}
+async function updateRequest(id,newStatus){
+  const req=DB.requests.find(r=>r.id===id); if(!req) return;
+  const student=DB.students.find(s=>s.id===req.studentId); const product=DB.catalog.products.find(p=>p.id===req.productId);
+  try{
+    if(newStatus==='approved' && student && product){
+      if(student.points<product.points){ showToast('نقاط الطالب غير كافية','error'); return; }
+      const newPoints=student.points-product.points;
+      const {error:upErr}=await sb.from('students').update({points:newPoints}).eq('id',student.id);
+      if(upErr) throw upErr;
+      const {data:txData,error:txErr}=await sb.from('transactions').insert({group_id:req.groupId, student_id:student.id, student_name:student.name, type:'reward', reason:'استبدال: '+product.name, points:-product.points, teacher:session.name}).select().single();
+      if(txErr) throw txErr;
+      student.points=newPoints;
+      DB.transactions.unshift({id:txData.id,groupId:txData.group_id,studentId:txData.student_id,studentName:txData.student_name,type:txData.type,reason:txData.reason,points:txData.points,date:txData.date,teacher:txData.teacher});
+    }
+    const {error:reqErr}=await sb.from('requests').update({status:newStatus}).eq('id',id);
+    if(reqErr) throw reqErr;
+    req.status=newStatus; renderRequests();
+    const msgs={approved:'تم قبول الطلب',rejected:'تم رفض الطلب',delivered:'تم تأكيد التسليم'};
+    showToast(msgs[newStatus], newStatus==='rejected'?'warning':'success');
+    if(newStatus==='delivered') burstConfetti(8);
+  }catch(e){
+    showToast('حدث خطأ، حاول مجدداً','error');
+  }
+}
+
+/* ===================== TEACHER: TRANSACTIONS ===================== */
+function renderTransactions(){
+  const container=document.getElementById('transactionsTimeline');
+  const tx=DB.transactions.filter(t=>t.groupId===session.groupId);
+  if(tx.length===0){ container.innerHTML=`<div class="text-center py-12"><p class="text-gray-500 font-medium text-sm">لا توجد حركات بعد</p></div>`; return; }
+  const typeConfig={grant:{icon:'arrow-up-circle',color:'text-emerald-500',bg:'bg-emerald-100',sign:'+'},deduct:{icon:'arrow-down-circle',color:'text-watermelon-500',bg:'bg-red-100',sign:''},reward:{icon:'gift',color:'text-violet-500',bg:'bg-violet-100',sign:''}};
+  let html='<div class="timeline-line"></div>';
+  html+=tx.map(t=>{ const cfg=typeConfig[t.type]||typeConfig.grant;
+    return `<div class="relative pr-12 pb-6"><div class="timeline-dot ${cfg.bg}" style="top:4px"></div><div class="glass-strong rounded-2xl p-3.5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg ${cfg.bg} flex items-center justify-center flex-shrink-0"><i data-lucide="${cfg.icon}" class="w-4.5 h-4.5 ${cfg.color}" style="width:18px;height:18px"></i></div><div class="flex-1 min-w-0"><p class="text-sm font-bold text-gray-800 truncate">${t.studentName}</p><p class="text-[11px] text-gray-400">${t.reason}</p></div><div class="text-left flex-shrink-0"><span class="text-sm font-extrabold ${t.points>0?'text-emerald-500':'text-watermelon-500'}">${cfg.sign}${Math.abs(t.points)}</span><p class="text-[10px] text-gray-300">${getTimeAgo(t.date)}</p></div></div></div></div>`;
+  }).join('');
+  container.innerHTML=html; lucide.createIcons({nodes:container.querySelectorAll('[data-lucide]')});
+}
+
+/* ===================== TEACHER: ADD STUDENT ===================== */
+async function handleAddStudent(e){
+  e.preventDefault(); const form=e.target;
+  const name=normText(form.name.value);
+  const nationalId=normNid(form.nationalId.value);
+  const parentPhone=normPhone(form.parentPhone.value);
+  const studentPhone=normPhone(form.studentPhone.value);
+  if(!name||!nationalId||!parentPhone){ showToast('يرجى ملء جميع الحقول المطلوبة (*)','warning'); return; }
+  if(DB.students.some(s=>s.nationalId===nationalId)){ showToast('رقم الهوية مستخدم مسبقاً','error'); return; }
+  const {data,error}=await sb.from('students').insert({group_id:session.groupId, teacher_id:session.teacherId, name, national_id:nationalId, points:0, parent_phone:parentPhone, student_phone:studentPhone||null}).select().single();
+  if(error){ showToast(`تعذر إضافة الطالب: ${error.message}${error.details?' - '+error.details:''}`,'error'); return; }
+  DB.students.push({id:data.id, groupId:session.groupId, teacherId:session.teacherId, name, nationalId, points:0, parentPhone:data.parent_phone, studentPhone:data.student_phone||studentPhone});
+  form.reset();
+  showToast('تم إضافة الطالب بنجاح','success'); burstConfetti(20);
+  setTimeout(()=>navigateTo('manage-students'),1000);
+}
+
+/* ===================== LEADERBOARD (shared render for teacher & student view) ===================== */
+function renderLeaderboard(podiumId, gridId, nameLabelId, isStudentView){
+  function lbName(full){ return (full||'').trim().split(/\s+/).slice(0,2).join(' '); }
+  const g=groupById(session.groupId);
+  document.getElementById(nameLabelId).textContent = (g?g.name:'') + ' - واعد 4';
+  const sorted=studentsOfGroup(session.groupId).sort((a,b)=>b.points-a.points);
+  const top3=sorted.slice(0,3); const rest=sorted.slice(3);
+  const podiumEl=document.getElementById(podiumId); const gridEl=document.getElementById(gridId);
+  const order=[top3[1],top3[0],top3[2]]; const medals=['🥈','🥇','🥉'];
+  const sizes=[{avatar:'w-9 h-9 lg:w-11 lg:h-11 text-[10px] lg:text-xs',name:'text-[8px] lg:text-[10px]',pts:'text-xs lg:text-sm',bar:'h-5 lg:h-8'},{avatar:'w-12 h-12 lg:w-14 lg:h-14 text-sm lg:text-base',name:'text-[9px] lg:text-[11px]',pts:'text-sm lg:text-lg',bar:'h-7 lg:h-10'},{avatar:'w-9 h-9 lg:w-11 lg:h-11 text-[10px] lg:text-xs',name:'text-[8px] lg:text-[10px]',pts:'text-xs lg:text-sm',bar:'h-5 lg:h-8'}];
+  const barColors=['from-gray-300 to-gray-400','from-sunny-300 to-sunny-500','from-amber-600 to-amber-800'];
+  podiumEl.innerHTML=order.map((s,i)=>{
+    if(!s) return '<div class="flex-1 max-w-[130px]"></div>';
+    const sz=sizes[i]; const isGold=i===1; const isMe=isStudentView && s.id===session.studentId;
+    return `<div class="lb-podium-card flex-1 max-w-[130px] lg:max-w-[160px] flex flex-col items-center relative">
+      ${isGold?'<div class="crown-anim text-base lg:text-lg mb-0">👑</div>':''}
+      <div class="relative"><div class="${sz.avatar} rounded-xl lg:rounded-2xl bg-gradient-to-br ${isGold?'from-sunny-300 to-sunny-500':getAvatarColor(s.id)} flex items-center justify-center text-white font-bold shadow-lg ${isGold?'lb-gold-glow ring-2 ring-sunny-300/40':''} ${isMe?'ring-4 ring-white':''}">${getInitials(lbName(s.name))}<div class="lb-shine absolute inset-0 rounded-xl lg:rounded-2xl pointer-events-none"></div></div></div>
+      <span class="text-sm lg:text-lg mt-0.5">${medals[i]}</span>
+      <p class="${sz.name} font-bold text-white text-center w-full drop-shadow-sm leading-tight px-0.5" style="overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${lbName(s.name)}${isMe?' (أنت)':''}</p>
+      <p class="${sz.pts} font-extrabold ${isGold?'text-sunny-200':'text-white/90'} drop-shadow-sm">${s.points}</p>
+      <div class="w-full ${sz.bar} mt-1 bg-gradient-to-t ${barColors[i]} rounded-t-lg flex items-start justify-center pt-0.5"><span class="text-white/50 font-extrabold text-[10px] lg:text-xs">${i===1?'1':i===0?'2':'3'}</span></div>
+    </div>`;
+  }).join('');
+  if(rest.length===0){ gridEl.innerHTML='<div class="col-span-2 text-center text-white/50 text-sm py-4">لا يوجد طلاب آخرون</div>'; }
+  else{
+    const half=Math.ceil(rest.length/2); const col1=rest.slice(0,half); const col2=rest.slice(half);
+    function buildCol(students,startRank){ return students.map((s,i)=>{ const rank=startRank+i; const delay=(rank*0.03).toFixed(2); const isMe=isStudentView && s.id===session.studentId;
+      return `<div class="lb-row ${isMe?'me':''} flex items-center gap-1.5 lg:gap-2.5 rounded-lg lg:rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-1.5 lg:px-3 py-1 lg:py-1.5" style="animation-delay:${delay}s">
+        <span class="text-[9px] lg:text-sm font-extrabold text-white/40 w-5 lg:w-6 text-center flex-shrink-0">${rank}</span>
+        <div class="w-5 h-5 lg:w-7 lg:h-7 rounded-md lg:rounded-lg bg-gradient-to-br ${getAvatarColor(s.id)} flex items-center justify-center text-white font-bold text-[7px] lg:text-[10px] shadow flex-shrink-0">${getInitials(lbName(s.name))}</div>
+        <p class="flex-1 text-[8px] lg:text-xs font-bold text-white/90 truncate">${lbName(s.name)}${isMe?' (أنت)':''}</p>
+        <span class="text-[8px] lg:text-xs font-extrabold text-sunny-300 flex-shrink-0 min-w-[24px] lg:min-w-[32px] text-left">${s.points}</span></div>`; }).join(''); }
+    gridEl.innerHTML=buildCol(col1,4)+buildCol(col2,4+half);
+  }
+  setTimeout(()=>burstConfetti(30),300);
+}
+
+/* ===================== TEACHER: SETTINGS ===================== */
+function renderSettings(){
+  const t=DB.teachers.find(t=>t.id===session.teacherId); const g=groupById(session.groupId);
+  document.getElementById('settingsBody').innerHTML=`
+    <div class="glass-strong rounded-2xl p-5">
+      <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-5 h-5 text-ocean-500"></i>معلومات المعلم</h3>
+      <div class="space-y-3">
+        <div><label class="block text-xs font-bold text-gray-500 mb-1">الاسم</label><input type="text" value="${t?t.name:''}" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" readonly></div>
+        <div><label class="block text-xs font-bold text-gray-500 mb-1">المجموعة</label><input type="text" value="${g?g.name:''}" class="w-full px-4 py-2.5 rounded-xl glass border-ocean-200 outline-none text-sm" readonly></div>
+      </div>
+    </div>
+    <div class="glass-strong rounded-2xl p-5 mt-4">
+      <h3 class="font-bold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="info" class="w-5 h-5 text-ocean-500"></i>حول التطبيق</h3>
+      <p class="text-sm text-gray-500 leading-relaxed">منصة واعد 4 - برنامج واعد  الصيفي.</p>
+    </div>`;
+  lucide.createIcons({nodes:document.getElementById('settingsBody').querySelectorAll('[data-lucide]')});
+}
+
+/* ===================== STUDENT VIEWS ===================== */
+function currentStudent(){ return DB.students.find(s=>s.id===session.studentId); }
+function renderStudentHome(){
+  const s=currentStudent(); if(!s) return; const g=groupById(s.groupId);
+  document.getElementById('studentAvatarBig').textContent=getInitials(s.name);
+  document.getElementById('studentHomeName').textContent=s.name;
+  document.getElementById('studentHomeGroup').textContent=g?g.name:'';
+  animateCounter('studentPointsBig', s.points);
+  const tx=DB.transactions.filter(t=>t.groupId===s.groupId && t.studentId===s.id).slice(0,6);
+  const el=document.getElementById('studentRecentTx');
+  if(tx.length===0){ el.innerHTML=`<div class="text-center py-8 text-gray-400 text-sm">لا توجد نقاط بعد</div>`; return; }
+  const typeConfig={grant:{icon:'arrow-up-circle',color:'text-emerald-500',bg:'bg-emerald-100',sign:'+'},reward:{icon:'gift',color:'text-violet-500',bg:'bg-violet-100',sign:''}};
+  el.innerHTML=tx.map(t=>{ const cfg=typeConfig[t.type]||typeConfig.grant;
+    return `<div class="glass rounded-xl p-3 flex items-center gap-3"><div class="w-8 h-8 rounded-lg ${cfg.bg} flex items-center justify-center flex-shrink-0"><i data-lucide="${cfg.icon}" class="w-4 h-4 ${cfg.color}"></i></div><div class="flex-1 min-w-0"><p class="text-xs font-bold text-gray-700 truncate">${t.reason}</p><p class="text-[10px] text-gray-400">${getTimeAgo(t.date)}</p></div><span class="text-sm font-extrabold ${t.points>0?'text-emerald-500':'text-watermelon-500'}">${cfg.sign}${Math.abs(t.points)}</span></div>`;
+  }).join('');
+  lucide.createIcons({nodes:el.querySelectorAll('[data-lucide]')});
+}
+function renderStudentStore(){
+  const s=currentStudent(); if(!s) return;
+  document.getElementById('studentStorePoints').textContent=s.points;
+  const grid=document.getElementById('studentStoreGrid');
+  grid.innerHTML=DB.catalog.products.map(p=>{
+    const canAfford = s.points>=p.points && p.qty>0;
+    return `<div class="product-card glass-strong rounded-2xl overflow-hidden">
+      <div class="relative h-28 overflow-hidden"><img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy"><div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-lg px-2 py-0.5 text-[10px] font-bold text-ocean-700 shadow-sm">متبقي ${p.qty}</div></div>
+      <div class="p-3"><h4 class="font-bold text-sm text-gray-800 truncate">${p.name}</h4><p class="text-[11px] text-gray-400 mt-0.5 line-clamp-1">${p.descc}</p>
+      <div class="flex items-center justify-between mt-3"><div class="flex items-center gap-1"><i data-lucide="coins" class="w-3.5 h-3.5 text-sunny-500"></i><span class="text-sm font-extrabold text-ocean-700">${p.points}</span></div>
+      <button class="px-3 py-1.5 rounded-xl text-white text-xs font-bold ${canAfford?'bg-gradient-to-l from-ocean-400 to-ocean-600 active:scale-90':'bg-gray-300 cursor-not-allowed'}" ${canAfford?`onclick="purchaseProduct(${p.id})"`:'disabled'}>${p.qty<=0?'نفدت':'طلب'}</button></div></div>
+    </div>`;
+  }).join('');
+  lucide.createIcons({nodes:grid.querySelectorAll('[data-lucide]')});
+}
+async function purchaseProduct(productId){
+  const s=currentStudent(); const p=DB.catalog.products.find(p=>p.id===productId);
+  if(!s || !p) return;
+  if(s.points<p.points){ showToast('نقاطك غير كافية لهذه المكافأة','warning'); return; }
+  if(p.qty<=0){ showToast('نفدت الكمية من هذا المنتج','error'); return; }
+  const {data,error}=await sb.from('requests').insert({group_id:s.groupId, student_id:s.id, product_id:productId, status:'pending'}).select().single();
+  if(error){ showToast('تعذر إرسال الطلب','error'); return; }
+  DB.requests.push({id:data.id, groupId:data.group_id, studentId:data.student_id, productId:data.product_id, status:data.status, date:data.date});
+  showToast(`تم إرسال طلبك لـ "${p.name}" بانتظار موافقة المعلم`,'success'); burstConfetti(15);
+  navigateTo('student-orders');
+}
+function renderStudentOrders(){
+  const s=currentStudent(); if(!s) return;
+  const list=document.getElementById('studentOrdersList');
+  const myReqs=DB.requests.filter(r=>r.studentId===s.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(myReqs.length===0){ list.innerHTML=`<div class="text-center py-12 text-gray-400 text-sm">لا توجد طلبات بعد. تصفح المتجر لطلب مكافأة!</div>`; return; }
+  const statusMap={pending:{label:'بانتظار الموافقة',bg:'bg-sunny-100',text:'text-sunny-600'},approved:{label:'تمت الموافقة',bg:'bg-emerald-100',text:'text-emerald-600'},delivered:{label:'تم التسليم',bg:'bg-ocean-100',text:'text-ocean-600'},rejected:{label:'مرفوض',bg:'bg-red-100',text:'text-red-500'}};
+  list.innerHTML=myReqs.map(r=>{ const p=DB.catalog.products.find(p=>p.id===r.productId); const st=statusMap[r.status];
+    return `<div class="glass-strong rounded-2xl p-4 flex items-center gap-3">
+      <img src="${p?p.img:''}" class="w-14 h-14 rounded-xl object-cover flex-shrink-0">
+      <div class="flex-1 min-w-0"><p class="font-bold text-sm text-gray-800 truncate">${p?p.name:'منتج محذوف'}</p><p class="text-[11px] text-gray-400 mt-0.5">${getTimeAgo(r.date)}</p></div>
+      <span class="${st.bg} ${st.text} text-[10px] font-bold px-2.5 py-1 rounded-full flex-shrink-0">${st.label}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== GLOBAL CLICK HANDLERS ===================== */
+document.addEventListener('click', function(e){
+  const rippleEl=e.target.closest('.ripple'); if(!rippleEl) return;
+  const rect=rippleEl.getBoundingClientRect(); const ripple=document.createElement('span'); ripple.className='ripple-effect';
+  const size=Math.max(rect.width,rect.height); ripple.style.width=ripple.style.height=size+'px';
+  ripple.style.left=(e.clientX-rect.left-size/2)+'px'; ripple.style.top=(e.clientY-rect.top-size/2)+'px';
+  rippleEl.appendChild(ripple); setTimeout(()=>ripple.remove(),600);
+});
+document.addEventListener('click', function(e){
+  const list=document.getElementById('categoryList');
+  if(list && !list.classList.contains('hidden') && !e.target.closest('#categoryDropdown')) { list.classList.add('hidden'); document.getElementById('categoryChevron').style.transform=''; }
+  const mlist=document.getElementById('mgmtCategoryList');
+  if(mlist && !mlist.classList.contains('hidden') && !e.target.closest('#mgmtCategoryDropdown')) { mlist.classList.add('hidden'); document.getElementById('mgmtCategoryChevron').style.transform=''; }
+});
+
+/* patch navigateTo to also render group detail page */
+const _origNavigateTo = navigateTo;
+navigateTo = function(page){ _origNavigateTo(page); if(page==='admin-group-detail'){ renderGroupDetail(); filterGroupDetail(groupDetailTab); } };
+
+async function init(){
+  document.getElementById('authLoading').classList.remove('hidden');
+  document.getElementById('authError').classList.add('hidden');
+  document.getElementById('roleSelectView').classList.add('hidden');
+  try{
+    await loadAll();
+    await seedCatalogIfEmpty();
+    const restoredSession = loadPersistedSession();
+    if(restoredSession){
+      session = restoredSession;
+      enterApp();
+      document.getElementById('authLoading').classList.add('hidden');
+      lucide.createIcons();
+      if('serviceWorker' in navigator){
+        navigator.serviceWorker.register('sw.js').catch(()=>{});
+      }
+      return;
+    }
+    document.getElementById('authLoading').classList.add('hidden');
+    document.getElementById('roleSelectView').classList.remove('hidden');
+  }catch(e){
+    document.getElementById('authLoading').classList.add('hidden');
+    document.getElementById('authError').classList.remove('hidden');
+  }
+  lucide.createIcons();
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
